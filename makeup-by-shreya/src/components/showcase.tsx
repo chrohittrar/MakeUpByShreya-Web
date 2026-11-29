@@ -1,9 +1,10 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
-import bridal_12 from "../assets/portfolio-photos/bridal_12.jpeg";
-import prebridalrituals1 from "../assets/portfolio-photos/prebridalrituals1.jpeg";
-import showcase_2 from "../assets/portfolio-photos/showcase_2.jpeg";
-import prebridal_12 from "../assets/portfolio-photos/prebridal_12.jpeg";
+import bridal_12 from "../assets/portfolio-optimized/bridal_12.jpg";
+import prebridalrituals1 from "../assets/portfolio-optimized/prebridalrituals1.jpg";
+import showcase_2 from "../assets/portfolio-optimized/showcase_2.jpg";
+import prebridal_12 from "../assets/portfolio-optimized/prebridal_12.jpg";
+import "./showcase.css";
 
 const showcaseImages = [
   {
@@ -29,17 +30,15 @@ const showcaseImages = [
 ];
 
 const Showcase = () => {
-  const navigate = useNavigate();
-
   return (
     <section
       id="showcase"
-      className="py-20 md:py-28 overflow-hidden bg-gradient-to-b from-white to-[#FBF6F2]"
+      className="home-section overflow-hidden bg-gradient-to-b from-white to-[#FBF6F2]"
     >
-      <div className="max-w-[1600px] mx-auto">
+      <div>
 
         {/* HEADING */}
-        <div className="text-center px-5 md:px-8 mb-14 md:mb-20">
+        <div className="text-center px-5 md:px-8 mb-8 md:mb-10">
           <p className="text-[11px] tracking-[0.35em] uppercase text-[#5D5D5D]/50 mb-4">
             A SNEAK PEEK
           </p>
@@ -52,10 +51,8 @@ const Showcase = () => {
         {/* RESPONSIVE HORIZONTAL GALLERY */}
         <div
           className="
-            flex gap-4 md:gap-6
+            flex
             overflow-x-auto
-            px-4 md:px-8
-            pb-4
             snap-x snap-mandatory
             scrollbar-hide
           "
@@ -70,20 +67,16 @@ const Showcase = () => {
                 snap-center
                 overflow-hidden
                 bg-white
-                shadow-[0_10px_40px_rgba(0,0,0,0.08)]
-                transition-all duration-500
-                hover:-translate-y-2
-
                 w-[78vw]
                 sm:w-[58vw]
                 md:w-[38vw]
                 lg:w-[28vw]
                 xl:w-[22vw]
 
-                h-[460px]
-                sm:h-[540px]
-                md:h-[620px]
-                lg:h-[700px]
+                h-[420px]
+                sm:h-[490px]
+                md:h-[560px]
+                lg:h-[630px]
               "
             >
               {/* IMAGE */}
@@ -91,12 +84,13 @@ const Showcase = () => {
                 src={item.image}
                 alt={item.title}
                 loading="lazy"
-                className="
+                className={`
                   w-full h-full
                   object-cover
                   transition-transform duration-700
                   group-hover:scale-[1.06]
-                "
+                  ${index === 0 ? "object-top" : ""}
+                `}
               />
 
               {/* CINEMATIC OVERLAY */}
@@ -119,51 +113,15 @@ const Showcase = () => {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* CTA */}
-        <div className="flex justify-center mt-14 md:mt-16 px-6">
-          <button
-            onClick={() => navigate("/portfolio")}
-            className="
-              group
-              flex items-center gap-3
-
-              px-7 md:px-8
-              py-3.5 md:py-4
-
-              bg-primaryColor
-              text-white
-
-              text-sm md:text-base
-
-              transition-all duration-300
-              hover:scale-[1.03]
-              hover:shadow-xl
-            "
+          <Link
+            to="/portfolio"
+            className="signature-explore w-[78vw] sm:w-[58vw] md:w-[38vw] lg:w-[28vw] xl:w-[22vw] h-[420px] sm:h-[490px] md:h-[560px] lg:h-[630px]"
           >
-            Explore Full Portfolio
-
-            <svg
-              className="
-                w-4 h-4
-                transition-transform duration-300
-                group-hover:translate-x-1
-                group-hover:-translate-y-1
-              "
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M7 17L17 7M7 7h10v10"
-              />
-            </svg>
-          </button>
+            <img src={bridal_12} alt="" loading="lazy" />
+            <span>Explore more</span>
+          </Link>
         </div>
+
       </div>
     </section>
   );

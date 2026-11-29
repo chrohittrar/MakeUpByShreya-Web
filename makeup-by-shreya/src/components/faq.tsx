@@ -37,8 +37,7 @@ const FAQ = () => {
     <section
       id="faq"
       className="
-        relative
-        py-12 md:py-16
+        home-section relative
         bg-[#FBF6F2]
         overflow-hidden
       "
@@ -62,7 +61,7 @@ const FAQ = () => {
 
       <div className="relative max-w-5xl mx-auto px-6">
         {/* HEADING */}
-        <div className="text-center mb-20">
+        <div className="text-center mb-8 md:mb-10">
           <p className="text-[11px] tracking-[0.35em] uppercase text-gray-400 mb-4">
             NEED HELP?
           </p>
@@ -86,7 +85,7 @@ uppercase
         </div>
 
         {/* FAQ ITEMS */}
-        <div className="space-y-5">
+        <div className="faq-items grid gap-3 md:grid-cols-2 md:items-start">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
 
@@ -113,6 +112,7 @@ uppercase
                 {/* BUTTON */}
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : index)}
+                  aria-expanded={isOpen}
                   className="
                     w-full
 
@@ -120,8 +120,8 @@ uppercase
 
                     gap-5
 
-                    px-6 md:px-8
-                    py-6
+                    px-5 md:px-6
+                    py-4
 
                     text-left
                   "
@@ -168,7 +168,7 @@ uppercase
                     className={`
                       relative
 
-                      w-10 h-10
+                      w-8 h-8 flex-shrink-0
 
                       flex items-center justify-center
 
@@ -199,7 +199,7 @@ uppercase
                   `}
                 >
                   <div className="overflow-hidden">
-                    <div className="px-6 md:px-16 pb-8">
+                    <div className="px-5 md:px-6 pb-5">
                       <p
                         className="
                           text-gray-600
@@ -220,8 +220,8 @@ uppercase
         </div>
 
         {/* CTA */}
-        <div className="text-center mt-20">
-          <p className="text-gray-500 mb-5">Still have questions?</p>
+        <div className="text-center mt-8">
+          <p className="text-gray-500 mb-3">Still have questions?</p>
 
           <button
             className="

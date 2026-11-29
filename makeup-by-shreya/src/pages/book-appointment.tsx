@@ -1,790 +1,295 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { ArrowRight, CalendarCheck, Check, MessageCircle } from "lucide-react";
+import {
+  BOOKING_KEY,
+  createReference,
+  unavailableDates,
+  type Booking,
+} from "../utils/booking";
 
 type FormData = {
   name: string;
   email: string;
   phone: string;
+  makeupType: string;
   date: string;
   time: string;
-  occasion: string;
+  city: string;
+  venue: string;
   message: string;
 };
+const initialForm: FormData = {
+  name: "",
+  email: "",
+  phone: "",
+  makeupType: "",
+  date: "",
+  time: "",
+  city: "",
+  venue: "",
+  message: "",
+};
+const makeupTypes = [
+  "Bridal Makeup",
+  "Engagement & Pre-Bridal Makeup",
+  "Party & Occasion Makeup",
+  "Photoshoot Makeup",
+  "Other",
+];
 
 const BookAppointment = () => {
-  const [formData, setFormData] = useState<FormData>({
-    name: "",
-    email: "",
-    phone: "",
-    date: "",
-    time: "",
-    occasion: "",
-    message: "",
-  });
-
-  const [errors, setErrors] = useState<Partial<FormData>>({});
-  const [showModal, setShowModal] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const [progress, setProgress] = useState(0);
-  const [loadingText, setLoadingText] =
-    useState("Reserve Your Session");
-
-  /* ================= INPUT HANDLER ================= */
-
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
-  ) => {
-    const { name, value } = e.target;
-
-    if (name === "phone") {
-      setFormData({
-        ...formData,
-        phone: value.replace(/\D/g, ""),
-      });
-
-      return;
-    }
-
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
-  };
-
-  /* ================= VALIDATION ================= */
-
+  const [form, setForm] = useState<FormData>(initialForm);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [complete, setComplete] = useState<Booking | null>(null);
+  const [emailWarning, setEmailWarning] = useState(false);
+  const blocked = useMemo(() => unavailableDates(), []);
+  const today = new Date();
+  const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const update = (key: keyof FormData, value: string) =>
+    setForm((current) => ({
+      ...current,
+      [key]: key === "phone" ? value.replace(/\D/g, "") : value,
+    }));
   const validate = () => {
-    const newErrors: Partial<FormData> = {};
-
-    if (!formData.name.trim())
-      newErrors.name = "Please enter your name";
-
-    if (!formData.email.trim())
-      newErrors.email = "Please enter your email";
-
-    if (!formData.phone || formData.phone.length !== 10)
-      newErrors.phone = "Please enter a valid number";
-
-    if (!formData.date)
-      newErrors.date = "Please select a date";
-
-    if (!formData.occasion)
-      newErrors.occasion = "Please select an occasion";
-
-    setErrors(newErrors);
-
-    return Object.keys(newErrors).length === 0;
+    const next: Record<string, string> = {};
+    if (!form.makeupType) next.makeupType = "Choose a type of makeup";
+    if (!form.name.trim()) next.name = "Please enter your name";
+    if (!/^\S+@\S+\.\S+$/.test(form.email))
+      next.email = "Please enter a valid email";
+    if (form.phone.length !== 10) next.phone = "Enter a 10-digit mobile number";
+    if (!form.date) next.date = "Choose your preferred date";
+    else if (form.date < minDate) next.date = "Choose a future date";
+    else if (blocked.includes(form.date))
+      next.date = "This date is unavailable";
+    if (!form.time) next.time = "Choose a preferred time";
+    setErrors(next);
+    return !Object.keys(next).length;
   };
-
-  /* ================= SUBMIT ================= */
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
     if (!validate()) return;
-
-    setIsSubmitting(true);
-
-    setProgress(10);
-    setLoadingText("Preparing your booking ✨");
-
-    const formattedPhone = `+91${formData.phone}`;
-
-    const steps = [
-      {
-        value: 35,
-        text: "Finalizing your request 💄",
-      },
-      {
-        value: 70,
-        text: "Sending details 💌",
-      },
-      {
-        value: 90,
-        text: "Almost done ✨",
-      },
-    ];
-
-    let index = 0;
-
-    const interval = setInterval(() => {
-      if (index < steps.length) {
-        setProgress(steps[index].value);
-        setLoadingText(steps[index].text);
-        index++;
-      }
-    }, 700);
-
+    setSubmitting(true);
+    const booking: Booking = {
+      ...form,
+      reference: createReference(),
+      status: "Request received",
+      inspiration: [],
+      createdAt: new Date().toISOString(),
+    };
     try {
       await emailjs.send(
         "service_tr6ui8b",
         "template_x8i6l49",
         {
-          ...formData,
-          phone: formattedPhone,
-          time: formData.time || "Not specified",
-          message: formData.message || "No message",
+          ...form,
+          phone: `+91${form.phone}`,
+          occasion: form.makeupType,
+          message: `${form.message}\nMakeup type: ${form.makeupType}\nRef: ${booking.reference}`,
         },
         "rVMdZGNoP1slacwDZ",
       );
-
-      await emailjs.send(
-        "service_ba9c3xa",
-        "template_9rk82ga",
-        {
-          name: formData.name,
-          email: formData.email,
-          date: formData.date,
-          time: formData.time || "To be discussed",
-          occasion: formData.occasion,
-        },
-        "rVMdZGNoP1slacwDZ",
-      );
-
-      clearInterval(interval);
-
-      setProgress(100);
-      setLoadingText("Request Sent 💅");
-
-      setTimeout(() => {
-        setShowModal(true);
-
-        setIsSubmitting(false);
-
-        setProgress(0);
-
-        setLoadingText("Reserve Your Session");
-
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          date: "",
-          time: "",
-          occasion: "",
-          message: "",
-        });
-
-        setErrors({});
-      }, 900);
     } catch {
-      clearInterval(interval);
-
-      setIsSubmitting(false);
-
-      setProgress(0);
-
-      setLoadingText("Reserve Your Session");
+      setEmailWarning(true);
     }
+    localStorage.setItem(BOOKING_KEY, JSON.stringify(booking));
+    setComplete(booking);
+    setSubmitting(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  /* ================= CLEAR ================= */
-
-  const handleClear = () => {
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      date: "",
-      time: "",
-      occasion: "",
-      message: "",
-    });
-
-    setErrors({});
-  };
-
-  /* ================= STYLES ================= */
-
-  const inputBase = `
-    w-full
-
-    px-5 py-4
-
-    bg-white/80
-    backdrop-blur-xl
-
-    border border-black/5
-
-    text-gray-700
-
-    outline-none
-
-    placeholder:text-gray-300
-
-    transition-all duration-300
-
-    focus:border-primaryColor/30
-    focus:ring-4 focus:ring-primaryColor/5
-  `;
-
-  const errorText = `
-    mt-2
-    text-sm
-    text-rose-500
-  `;
-
-  const today = new Date().toISOString().split("T")[0];
+  const whatsapp = complete
+    ? `https://wa.me/917247874192?text=${encodeURIComponent(`Hi Shreya, I just sent booking ${complete.reference} for ${complete.makeupType} on ${complete.date}.`)}`
+    : "#";
 
   return (
-    <>
-      <section
-        className="
-          relative
-          overflow-hidden
-
-          py-24 md:py-32
-
-          bg-[#FBF6F2]
-        "
-      >
-        {/* GLOW */}
-        <div
-          className="
-            absolute
-            top-10 left-1/2
-            -translate-x-1/2
-
-            w-[600px]
-            h-[600px]
-
-            rounded-full
-
-            bg-primaryColor/5
-
-            blur-3xl
-          "
-        />
-
-        <div className="relative max-w-6xl mx-auto px-6">
-
-          {/* ================= HEADING ================= */}
-          <div className="text-center mb-20">
-            <p className="text-[11px] tracking-[0.35em] uppercase text-gray-400 mb-4">
-              MAKE A BOOKING
-            </p>
-
-            <h2
-              className="
-                text-4xl
-                sm:text-5xl
-                md:text-7xl
-uppercase
-                font-accent
-                text-primaryColor
-
-                tracking-tighter
-
-                mb-2
-              "
-            >
-              Reserve Your
-              <span className="block">
-                Beauty Session
-              </span>
-            </h2>
-
-          </div>
-
-          {/* ================= MAIN CARD ================= */}
-          <div
-            className="
-              grid lg:grid-cols-[0.42fr_0.58fr]
-
-              overflow-hidden
-
-              bg-white/60
-              backdrop-blur-2xl
-
-              border border-white/40
-
-              shadow-[0_20px_60px_rgba(0,0,0,0.05)]
-            "
-          >
-            {/* ================= LEFT PANEL ================= */}
-            <div
-              className="
-                relative
-
-                bg-primaryColor
-
-                text-white
-
-                p-10 md:p-14
-              "
-            >
-              {/* GLOW */}
-              <div
-                className="
-                  absolute
-                  top-0 right-0
-
-                  w-[250px]
-                  h-[250px]
-
-                  rounded-full
-
-                  bg-white/10
-
-                  blur-3xl
-                "
-              />
-
-              <div className="relative z-10">
-
-                <p className="text-[11px] tracking-[0.35em] uppercase text-white/60 mb-6">
-                  BEAUTY EXPERIENCE
+    <section className="booking-studio">
+      <div className="booking-intro">
+        <p className="eyebrow">Book your appointment</p>
+        <h1>
+          Plan your <em>beauty experience</em>
+        </h1>
+      </div>
+      {!complete ? (
+        <form
+          className="booking-panel reserve-panel"
+          onSubmit={submit}
+          noValidate
+        >
+          <div className="reserve-layout">
+            <div className="details-form">
+              <div className="panel-heading">
+                <CalendarCheck />
+                <p className="eyebrow">Your booking request</p>
+                <h2>Let’s get started.</h2>
+                <p>
+                  Choose your makeup type and tell us a little about your plans.
                 </p>
-
-                <h3
-                  className="
-                    text-4xl
-                    md:text-5xl
-
-                    font-accent
-
-                    leading-tight
-
-                    mb-8
-                  "
-                >
-                  Let’s create
-                  <span className="block">
-                    your dream look.
-                  </span>
-                </h3>
-
-                <p className="text-white/80 leading-relaxed mb-12">
-                  Bridal glam, editorial artistry, elegant party looks,
-                  and timeless makeup tailored beautifully for you.
-                </p>
-
-                {/* FEATURES */}
-                <div className="space-y-5 text-sm">
-
-                  {[
-                    "Luxury skin-focused makeup",
-                    "Personalized beauty consultation",
-                    "Long-lasting premium products",
-                    "Bridal & occasion artistry",
-                  ].map((item, index) => (
-                    <div
-                      key={index}
-                      className="flex items-center gap-3"
-                    >
-                      <div
-                        className="
-                          w-2 h-2
-
-                          rounded-full
-
-                          bg-white
-                        "
-                      />
-
-                      <p className="text-white/80">
-                        {item}
-                      </p>
-                    </div>
-                  ))}
-                </div>
               </div>
-            </div>
-
-            {/* ================= FORM ================= */}
-            <form
-              onSubmit={handleSubmit}
-              className="
-                p-8 md:p-12
-
-                space-y-7
-              "
-            >
-              {/* NAME */}
-              <div>
-                <label className="text-xs tracking-[0.25em] uppercase text-gray-400 block mb-3">
-                  Full Name
-                </label>
-
-                <input
-                  name="name"
-                  placeholder="Your full name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className={`${inputBase} ${
-                    errors.name
-                      ? "border-rose-400"
-                      : ""
-                  }`}
-                />
-
-                {errors.name && (
-                  <p className={errorText}>
-                    {errors.name}
-                  </p>
-                )}
-              </div>
-
-              {/* EMAIL */}
-              <div>
-                <label className="text-xs tracking-[0.25em] uppercase text-gray-400 block mb-3">
-                  Email Address
-                </label>
-
-                <input
-                  name="email"
-                  type="email"
-                  placeholder="Your email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className={`${inputBase} ${
-                    errors.email
-                      ? "border-rose-400"
-                      : ""
-                  }`}
-                />
-
-                {errors.email && (
-                  <p className={errorText}>
-                    {errors.email}
-                  </p>
-                )}
-              </div>
-
-              {/* PHONE */}
-              <div>
-                <label className="text-xs tracking-[0.25em] uppercase text-gray-400 block mb-3">
-                  Mobile Number
-                </label>
-
-                <div
-                  className={`
-                    flex overflow-hidden
-
-                    bg-white/80
-
-                    border
-
-                    ${
-                      errors.phone
-                        ? "border-rose-400"
-                        : "border-black/5"
+              <div className="field-grid">
+                <label>
+                  Type of makeup
+                  <select
+                    value={form.makeupType}
+                    onChange={(event) =>
+                      update("makeupType", event.target.value)
                     }
-                  `}
-                >
-                  <span
-                    className="
-                      px-5
-
-                      flex items-center
-
-                      text-gray-400
-
-                      border-r border-black/5
-                    "
                   >
-                    +91
-                  </span>
-
+                    <option value="">Select makeup type</option>
+                    {makeupTypes.map((type) => (
+                      <option key={type}>{type}</option>
+                    ))}
+                  </select>
+                  {errors.makeupType && <small>{errors.makeupType}</small>}
+                </label>
+                <label>
+                  Full name
                   <input
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    maxLength={10}
-                    placeholder=""
-                    className="
-                      w-full
-
-                      px-5 py-4
-
-                      bg-transparent
-
-                      outline-none
-                    "
+                    value={form.name}
+                    onChange={(event) => update("name", event.target.value)}
+                    placeholder="Your name"
+                    autoComplete="name"
                   />
-                </div>
-
-                {errors.phone && (
-                  <p className={errorText}>
-                    {errors.phone}
-                  </p>
-                )}
-              </div>
-
-              {/* DATE + TIME */}
-              <div className="grid md:grid-cols-2 gap-5">
-
-                {/* DATE */}
-                <div>
-                  <label className="text-xs tracking-[0.25em] uppercase text-gray-400 block mb-3">
-                    Preferred Date
-                  </label>
-
+                  {errors.name && <small>{errors.name}</small>}
+                </label>
+                <label>
+                  Email
+                  <input
+                    type="email"
+                    value={form.email}
+                    onChange={(event) => update("email", event.target.value)}
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                  />
+                  {errors.email && <small>{errors.email}</small>}
+                </label>
+                <label>
+                  Mobile number
+                  <div className="phone-field">
+                    <span>+91</span>
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      value={form.phone}
+                      onChange={(event) => update("phone", event.target.value)}
+                      autoComplete="tel-national"
+                    />
+                  </div>
+                  {errors.phone && <small>{errors.phone}</small>}
+                </label>
+                <label>
+                  Preferred date
                   <input
                     type="date"
-                    placeholder="DD-MM-YYYY"
-                    name="date"
-                    min={today}
-                    value={formData.date}
-                    onChange={handleChange}
-                    className={`${inputBase} ${
-                      errors.date
-                        ? "border-rose-400"
-                        : ""
-                    }`}
+                    min={minDate}
+                    value={form.date}
+                    onChange={(event) => update("date", event.target.value)}
                   />
-
-                  {errors.date && (
-                    <p className={errorText}>
-                      {errors.date}
-                    </p>
-                  )}
-                </div>
-
-                {/* TIME */}
-                <div>
-                  <label className="text-xs tracking-[0.25em] uppercase text-gray-400 block mb-3">
-                    Preferred Time
-                  </label>
-
+                  {errors.date && <small>{errors.date}</small>}
+                </label>
+                <label>
+                  Preferred time
+                  <select
+                    value={form.time}
+                    onChange={(event) => update("time", event.target.value)}
+                  >
+                    <option value="">Select time</option>
+                    {["07:00", "09:00", "11:00", "13:00", "15:00", "17:00"].map(
+                      (time) => (
+                        <option key={time}>{time}</option>
+                      ),
+                    )}
+                  </select>
+                  {errors.time && <small>{errors.time}</small>}
+                </label>
+                <label>
+                  Event city
                   <input
-                    type="time"
-                    name="time"
-                    value={formData.time}
-                    onChange={handleChange}
-                    className={inputBase}
+                    value={form.city}
+                    onChange={(event) => update("city", event.target.value)}
+                    placeholder="Delhi, Jaipur, Goa..."
                   />
-                </div>
-              </div>
-
-              {/* OCCASION */}
-              <div>
-                <label className="text-xs tracking-[0.25em] uppercase text-gray-400 block mb-3">
-                  Occasion
                 </label>
-
-                <select
-                  name="occasion"
-                  value={formData.occasion}
-                  onChange={handleChange}
-                  className={`${inputBase} ${
-                    errors.occasion
-                      ? "border-rose-400"
-                      : ""
-                  }`}
-                >
-                  <option value="">
-                    Select Occasion
-                  </option>
-
-                  <option>Party Glam</option>
-                  <option>Engagement Edit</option>
-                  <option>Cocktail Couture</option>
-                  <option>Roka Edit</option>
-                  <option>Haldi Lumière</option>
-                  <option>Mehndi Reverie</option>
-                  <option>The Bridal Signature</option>
-                  <option>Reception Grandeur</option>
-                  <option>Arté de Creative</option>
-                </select>
-
-                {errors.occasion && (
-                  <p className={errorText}>
-                    {errors.occasion}
-                  </p>
-                )}
-              </div>
-
-              {/* MESSAGE */}
-              <div>
-                <label className="text-xs tracking-[0.25em] uppercase text-gray-400 block mb-3">
-                  Additional Notes
+                <label>
+                  Venue
+                  <input
+                    value={form.venue}
+                    onChange={(event) => update("venue", event.target.value)}
+                    placeholder="Venue name, if known"
+                  />
                 </label>
-
+              </div>
+              <label className="notes-label">
+                Anything we should know?
                 <textarea
-                  name="message"
                   rows={4}
-                  placeholder="Tell me about your event..."
-                  value={formData.message}
-                  onChange={handleChange}
-                  className={inputBase}
+                  value={form.message}
+                  onChange={(event) => update("message", event.target.value)}
+                  placeholder="Your occasion, skin sensitivities, timings, or the look you love..."
                 />
-              </div>
-
-              {/* BUTTONS */}
-              <div className="flex gap-4 pt-2">
-
-                {/* SUBMIT */}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="
-                    relative
-
-                    overflow-hidden
-
-                    w-[85%]
-                    h-14
-
-                    bg-primaryColor
-                    text-white
-
-                    transition-all duration-500
-
-                    hover:-translate-y-1
-                    hover:shadow-[0_20px_40px_rgba(115,74,113,0.25)]
-                  "
-                >
-                  {/* PROGRESS */}
-                  {isSubmitting && (
-                    <span
-                      className="
-                        absolute
-                        inset-y-0 left-0
-
-                        bg-black/20
-
-                        transition-all duration-500
-                      "
-                      style={{
-                        width: `${progress}%`,
-                      }}
-                    />
-                  )}
-
-                  <span className="relative z-10">
-                    {loadingText}
-                  </span>
-                </button>
-
-                {/* CLEAR */}
-                <button
-                  type="button"
-                  onClick={handleClear}
-                  className="
-                    w-[15%]
-                    h-14
-
-                    border border-black/5
-
-                    bg-white
-
-                    text-xl
-
-                    hover:bg-[#FBF6F2]
-
-                    transition-all duration-300
-                  "
-                >
-                  🗑️
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= MODAL ================= */}
-      {showModal && (
-        <div
-          className="
-            fixed inset-0 z-[9999]
-
-            flex items-center justify-center
-
-            px-6
-          "
-        >
-          {/* BACKDROP */}
-          <div
-            className="
-              absolute inset-0
-
-              bg-black/40
-              backdrop-blur-sm
-            "
-            onClick={() => setShowModal(false)}
-          />
-
-          {/* MODAL */}
-          <div
-            className="
-              relative
-
-              w-full max-w-md
-
-              bg-white/80
-              backdrop-blur-2xl
-
-              p-10
-
-              shadow-2xl
-
-              text-center
-            "
-          >
-            {/* ICON */}
-            <div
-              className="
-                w-16 h-16
-
-                mx-auto mb-6
-
-                rounded-full
-
-                bg-primaryColor/10
-
-                flex items-center justify-center
-
-                text-3xl
-              "
-            >
-              ✨
+              </label>
             </div>
-
-            <h3
-              className="
-                text-3xl
-
-                font-accent
-                text-primaryColor
-
-                mb-4
-              "
-            >
-              Booking Sent
-            </h3>
-
-            <p className="text-gray-500 leading-relaxed mb-8">
-              Your appointment request has been submitted successfully.
-              A confirmation email has been sent to you.
+            <aside className="booking-summary">
+              <p className="eyebrow">Your appointment</p>
+              <h3>{form.makeupType || "Made for you"}</h3>
+              <p>Every look begins with a conversation.</p>
+              <hr />
+              <small>
+                Send your request and Shreya will personally confirm
+                availability and discuss the details with you.
+              </small>
+              <button disabled={submitting}>
+                {submitting ? "Sending your request…" : "Send booking request"}
+                <ArrowRight />
+              </button>
+            </aside>
+          </div>
+        </form>
+      ) : (
+        <div className="booking-panel success-panel">
+          <span className="success-icon">
+            <Check />
+          </span>
+          <p className="eyebrow">Request saved · {complete.reference}</p>
+          <h2>Your beauty date is in motion.</h2>
+          <p>
+            Your request is saved on this device. Shreya will personally confirm
+            availability and the details with you.
+          </p>
+          {emailWarning && (
+            <p className="integration-note">
+              The email service did not respond. Please send the WhatsApp
+              summary so Shreya receives your request.
             </p>
-
-            <button
-              onClick={() => setShowModal(false)}
-              className="
-                w-full
-
-                py-4
-
-                bg-primaryColor
-                text-white
-
-                hover:opacity-90
-
-                transition-all duration-300
-              "
+          )}
+          <div>
+            <a className="primary-action" href="/my-booking">
+              Open my booking <ArrowRight />
+            </a>
+            <a
+              className="secondary-action"
+              href={whatsapp}
+              target="_blank"
+              rel="noreferrer"
             >
-              Close
-            </button>
+              <MessageCircle /> Send WhatsApp summary
+            </a>
           </div>
         </div>
       )}
-    </>
+      <div className="booking-trust">
+        <span>
+          <Check /> Personal consultation
+        </span>
+        <span>
+          <Check /> Availability confirmed personally
+        </span>
+        <span>
+          <Check /> Booking saved on this device
+        </span>
+      </div>
+    </section>
   );
 };
-
 export default BookAppointment;

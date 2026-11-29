@@ -3,7 +3,7 @@ import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
 import { ArrowLeft, Download, LoaderCircle, Plus, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
-import logo from "../assets/logo.png";
+import invoiceBrand from "../assets/invoice-brand.png";
 import waxStamp from "../assets/invoice-wax-stamp.png";
 import "./invoice-generator.css";
 
@@ -14,7 +14,27 @@ type LineItem = {
   price: number;
 };
 
-const today = new Date().toISOString().slice(0, 10);
+const localDate = () => {
+  const date = new Date();
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+};
+
+const counterKey = (date: string) => `mbs_invoice_count_${date.slice(0, 7)}`;
+
+const lastInvoiceCount = (date: string) => {
+  try {
+    const count = Number(localStorage.getItem(counterKey(date)));
+    return Number.isSafeInteger(count) && count > 0 ? count : 0;
+  } catch { return 0; }
+};
+
+const formatInvoiceNumber = (date: string, count: string) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!match || !/^[1-9]\d*$/.test(count) || !Number.isSafeInteger(Number(count))) return "";
+  const [, year, month, day] = match;
+  const initials = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][Number(month) - 1];
+  return initials ? `${day}${initials}${count}/${year}` : "";
+};
 
 const formatMoney = (value: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -44,8 +64,10 @@ const safeFileName = (name: string, invoiceNumber: string) => {
 const InvoiceGenerator = () => {
   const previewRef = useRef<HTMLDivElement>(null);
   const itemId = useRef(3);
-  const [invoiceNumber, setInvoiceNumber] = useState("16S90/2026");
-  const [invoiceDate, setInvoiceDate] = useState(today);
+  const [invoiceDate, setInvoiceDate] = useState(localDate);
+  const [billCount, setBillCount] = useState(() => String(lastInvoiceCount(localDate()) + 1));
+  const [counterError, setCounterError] = useState(false);
+  const invoiceNumber = formatInvoiceNumber(invoiceDate, billCount);
   const [clientName, setClientName] = useState("");
   const [clientAddress, setClientAddress] = useState("");
   const [gstin, setGstin] = useState("");
@@ -82,20 +104,32 @@ const InvoiceGenerator = () => {
     );
   };
 
+  const updateInvoiceDate = (date: string) => {
+    if (date.slice(0, 7) !== invoiceDate.slice(0, 7)) {
+      setBillCount(String(lastInvoiceCount(date) + 1));
+    }
+    setInvoiceDate(date);
+  };
+
   const downloadPdf = async () => {
-    if (!previewRef.current || downloading) return;
+    if (!previewRef.current || downloading || !invoiceNumber) return;
     setDownloading(true);
     try {
       await document.fonts.ready;
       const canvas = await html2canvas(previewRef.current, {
         scale: 2,
-        backgroundColor: "#f8f7f2",
+        backgroundColor: "#f5f5f0",
         useCORS: true,
         logging: false,
       });
       const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
       pdf.addImage(canvas.toDataURL("image/jpeg", 0.96), "JPEG", 0, 0, 210, 297);
       pdf.save(safeFileName(clientName, invoiceNumber));
+      try {
+        const count = Math.max(lastInvoiceCount(invoiceDate), Number(billCount));
+        localStorage.setItem(counterKey(invoiceDate), String(count));
+        setCounterError(false);
+      } catch { setCounterError(true); }
     } finally {
       setDownloading(false);
     }
@@ -106,10 +140,11 @@ const InvoiceGenerator = () => {
       <header className="invoice-toolbar">
         <div>
           <Link to="/" className="invoice-back"><ArrowLeft size={16} /> Back to website</Link>
-          <h1>Invoice studio</h1>
+          <h1>Invoice designer</h1>
           <p>Fill in the details. Your invoice updates instantly.</p>
+          <p><Link to="/quotation-generator">Create a booking quotation</Link></p>
         </div>
-        <button className="invoice-download" onClick={downloadPdf} disabled={downloading}>
+        <button className="invoice-download" onClick={downloadPdf} disabled={downloading || !invoiceNumber}>
           {downloading ? <LoaderCircle className="invoice-spinner" size={18} /> : <Download size={18} />}
           {downloading ? "Preparing PDF..." : "Download PDF"}
         </button>
@@ -120,9 +155,12 @@ const InvoiceGenerator = () => {
           <div className="form-section">
             <div className="form-section-heading"><span>01</span><div><h2>Invoice details</h2><p>Reference and issue date</p></div></div>
             <div className="form-grid two-columns">
-              <label>Invoice number<input value={invoiceNumber} onChange={(e) => setInvoiceNumber(e.target.value)} /></label>
-              <label>Invoice date<input type="date" value={invoiceDate} onChange={(e) => setInvoiceDate(e.target.value)} /></label>
+              <label>Invoice number<input value={invoiceNumber} readOnly /></label>
+              <label>Invoice date<input type="date" value={invoiceDate} onChange={(e) => updateInvoiceDate(e.target.value)} /></label>
+              <label>Bill number for the month<input type="number" min="1" step="1" value={billCount} onChange={(e) => setBillCount(e.target.value)} /></label>
             </div>
+            <p className="invoice-count-note">The next bill number is saved in this browser after you download the PDF. Adjust it if needed.</p>
+            {counterError && <p className="invoice-count-error" role="alert">Could not save the bill count in this browser. Check the number before creating your next invoice.</p>}
           </div>
 
           <div className="form-section">
@@ -161,12 +199,16 @@ const InvoiceGenerator = () => {
         </section>
 
         <section className="invoice-preview-column" aria-label="Invoice preview">
+          <button className="invoice-download invoice-preview-download" onClick={downloadPdf} disabled={downloading || !invoiceNumber}>
+            {downloading ? <LoaderCircle className="invoice-spinner" size={18} /> : <Download size={18} />}
+            {downloading ? "Preparing PDF..." : "Download PDF"}
+          </button>
           <div className="preview-label"><span>Live preview</span><span>A4 · PDF ready</span></div>
           <div className="invoice-preview-shell">
             <div className="invoice-sheet" ref={previewRef}>
               <div className="sheet-content">
                 <div className="invoice-head">
-                  <div className="invoice-brand"><img src={logo} alt="Makeup by Shreya" /><>INVOICE</></div>
+                  <div className="invoice-brand"><img src={invoiceBrand} alt="Makeup by Shreya — Invoice" /></div>
                   <div className="invoice-meta"><p>Invoice No. {invoiceNumber || "—"}</p><p>{formatDate(invoiceDate)}</p></div>
                 </div>
 

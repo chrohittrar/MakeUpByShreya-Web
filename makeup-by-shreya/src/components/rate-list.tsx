@@ -2,76 +2,52 @@ const RateList = () => {
   const pdfUrl = `${import.meta.env.BASE_URL}MakeUp-By-Shreya-Packages.pdf`;
 
   return (
-    <section className="bg-[#FBF6F2] px-5 py-10 md:px-8 md:py-16">
-      <div className="relative mx-auto max-w-7xl overflow-hidden bg-primaryColor px-6 py-14 text-white shadow-[0_30px_80px_rgba(74,42,72,0.22)] sm:px-10 md:px-16 md:py-20">
-        {/* Decorative details */}
-        <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full border border-white/10" />
-        <div className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full border border-white/10" />
-        <div className="pointer-events-none absolute bottom-8 left-8 hidden text-[10rem] font-accent leading-none text-white/[0.035] md:block">
-          MBS
-        </div>
-
-        <div className="relative grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
+    <section
+      className="home-section home-rate-section bg-[#FBF6F2] px-5 text-primaryColor md:px-8"
+      aria-labelledby="rate-list-title"
+    >
+      <div className="mx-auto max-w-7xl border-y border-primaryColor/20 py-10 md:py-14">
+        <div className="grid gap-6 md:grid-cols-[1fr_0.85fr] md:items-center md:gap-10 lg:gap-24">
           <div>
-            <div className="mb-8 flex items-center gap-4">
-              <p className="text-[10px] uppercase tracking-[0.38em] text-white sm:text-[11px]">
-                Services &amp; Investment
-              </p>
-            </div>
-
-            <h2 className="max-w-3xl font-accent text-4xl leading-[0.95] tracking-tight sm:text-5xl md:text-7xl">
-              Find the look that
-              <span className="block font-cursive text-[30px] mt-10 text-[#E7C9B4]">
-                feels like you.
-              </span>
+            <p className="text-[10px] uppercase tracking-[0.35em] text-primaryColor/55 sm:text-[11px]">
+              Services &amp; Investment
+            </p>
+            <h2 id="rate-list-title" className="mt-3 max-w-2xl font-accent text-4xl leading-[1.05] tracking-tight sm:text-5xl md:text-7xl">
+              Find the look that <em className="font-normal text-[#A27470]">feels like you.</em>
             </h2>
-
-            <p className="mt-7 max-w-xl text-sm leading-7 text-white/65 sm:text-base">
+            <p className="mt-4 max-w-lg text-sm leading-7 text-[#685760] sm:text-base">
               Explore bridal, pre-bridal and occasion makeup packages, with
-              complete pricing and service details in one beautifully curated guide.
+              complete pricing and service details in one guide.
             </p>
           </div>
 
-          <div className="border border-white/15 bg-white/[0.07] p-3 backdrop-blur-sm">
-            <div className="border border-white/15 px-6 py-8 sm:px-8 sm:py-10">
-              <div className="mb-8 flex items-start justify-between">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-white/50">
-                    The complete guide
-                  </p>
-                  <p className="mt-2 font-accent text-2xl text-white">
-                    Rate List &amp; Packages
-                  </p>
-                </div>
-
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E7C9B4]/40 text-[#E7C9B4]">
-                  PDF
-                </span>
+          <div className="bg-[#F1E5DE] p-5 sm:p-7 md:p-8">
+            <div className="flex items-start justify-between gap-4 border-b border-primaryColor/20 pb-4">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.3em] text-primaryColor/55">
+                  The complete guide
+                </p>
+                <h3 className="mt-3 font-accent text-2xl sm:text-3xl">
+                  Rate List &amp; Packages
+                </h3>
               </div>
-
-              <a
-                href={pdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex w-full items-center justify-between bg-[#F8EEE7] px-5 py-4 text-sm font-medium text-[#3D273B] transition-all duration-300 hover:bg-white hover:shadow-2xl"
-              >
-                <span>View &amp; Download</span>
-                <svg
-                  className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.7}
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M7 17 17 7M7 7h10v10"
-                  />
-                </svg>
-              </a>
+              <span className="border border-primaryColor/25 px-3 py-2 text-[10px] tracking-[0.18em] text-primaryColor/70">
+                PDF
+              </span>
             </div>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 py-4 text-[10px] uppercase tracking-[0.18em] text-primaryColor/65 sm:text-[11px]">
+              <span>Bridal</span>
+              <span>Pre-bridal</span>
+              <span>Occasion</span>
+            </div>
+            <a
+              href={pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center bg-primaryColor px-7 py-3 text-xs font-medium uppercase tracking-[0.16em] text-white transition-colors duration-300 hover:bg-[#604159] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primaryColor"
+            >
+              View &amp; Download
+            </a>
           </div>
         </div>
       </div>

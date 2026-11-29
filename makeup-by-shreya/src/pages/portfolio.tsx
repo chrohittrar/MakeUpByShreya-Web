@@ -1,339 +1,183 @@
-import { useMemo, useState } from "react";
-/* ================= IMPORT IMAGES ================= */
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
+import "./portfolio.css";
 
 const modules = import.meta.glob(
-  "../assets/portfolio-photos/*.{png,jpg,jpeg,webp}",
+  "../assets/portfolio-optimized/*.{jpg,jpeg,webp}",
   { eager: true },
-);
-
-/* ================= TYPES ================= */
-
-const categories: Category[] = ["All", "Bridal", "Pre-Bridal"];
-
-/* ================= CATEGORY DETECTOR ================= */
+) as Record<string, { default: string }>;
 
 type Category = "All" | "Bridal" | "Pre-Bridal";
 
+const categories: Category[] = ["All", "Bridal", "Pre-Bridal"];
+
 const getCategoryFromPath = (path: string): Category => {
   const fileName = path.split("/").pop()?.toLowerCase().trim() ?? "";
-
   if (/pre[\s_-]*bridal/.test(fileName)) return "Pre-Bridal";
   if (/bridal/.test(fileName)) return "Bridal";
-
   return "All";
 };
-/* ================= CREATE ITEMS ================= */
 
-const portfolioItems = Object.entries(modules).map(
-  ([path, mod]: any, index) => {
-    const category = getCategoryFromPath(path);
-
-    /* DIFFERENT HEIGHTS */
-    const aspectOptions = ["tall"];
-
-    return {
-      image: mod.default,
-      title: category,
-      category,
-      aspect: aspectOptions[index % aspectOptions.length],
-    };
-  },
-);
-
-/* ================= GRID STYLES ================= */
-
-const aspectClasses: Record<string, string> = {
-  tall: "md:row-span-2",
-  square: "md:row-span-1",
-  wide: "md:col-span-2 md:row-span-1",
-};
-
-/* ================= COMPONENT ================= */
+const portfolioItems = Object.entries(modules).map(([path, mod]) => ({
+  image: mod.default,
+  category: getCategoryFromPath(path),
+}));
 
 const Portfolio = () => {
   const [activeCategory, setActiveCategory] = useState<Category>("Bridal");
+  const [selectedLook, setSelectedLook] = useState<{ image: string; label: string } | null>(null);
+  const [zoomed, setZoomed] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const isLightboxOpen = selectedLook !== null;
 
-  /* SORT FOR BETTER VISUAL BALANCE */
-  const filteredItems = useMemo(() => {
-    const items =
-      activeCategory === "All"
-        ? portfolioItems
-        : portfolioItems.filter((item) => item.category === activeCategory);
+  useEffect(() => {
+    if (!isLightboxOpen) return;
 
-    return items;
-  }, [activeCategory]);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedLook(null);
+      if (event.key === "Tab") {
+        const controls = document.querySelectorAll<HTMLButtonElement>(".portfolio-lightbox button:not(:disabled)");
+        if (!controls.length) return;
+        if (event.shiftKey && document.activeElement === controls[0]) {
+          event.preventDefault();
+          controls[controls.length - 1].focus();
+        } else if (!event.shiftKey && document.activeElement === controls[controls.length - 1]) {
+          event.preventDefault();
+          controls[0].focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      openerRef.current?.focus();
+    };
+  }, [isLightboxOpen]);
+
+  const filteredItems = useMemo(
+    () => activeCategory === "All"
+      ? portfolioItems
+      : portfolioItems.filter((item) => item.category === activeCategory),
+    [activeCategory],
+  );
+
+  const selectedIndex = filteredItems.findIndex((item) => item.image === selectedLook?.image);
+  const showLook = (index: number) => {
+    const item = filteredItems[index];
+    if (!item) return;
+    const label = item.category === "All" ? "Makeup" : item.category;
+    setZoomed(false);
+    setSelectedLook({ image: item.image, label: `${label} look ${index + 1}` });
+  };
+
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    const handleArrow = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft" && selectedIndex > 0) showLook(selectedIndex - 1);
+      if (event.key === "ArrowRight" && selectedIndex < filteredItems.length - 1) showLook(selectedIndex + 1);
+    };
+    document.addEventListener("keydown", handleArrow);
+    return () => document.removeEventListener("keydown", handleArrow);
+  });
 
   return (
-    <section
-      id="portfolio"
-      className="
-        relative
-        overflow-hidden
+    <section id="portfolio" className="portfolio-page">
+      <div className="portfolio-shell">
+        <header className="portfolio-intro">
+          <div>
+            <p className="portfolio-eyebrow">A collection of moments</p>
+            <h1>Beauty, <em>your way.</em></h1>
+          </div>
+          <div className="portfolio-intro-copy">
+            {/* <p>From wedding day glow to celebrations along the way, explore looks created to feel unmistakably you.</p> */}
+            <a href="https://www.instagram.com/artistryby__shreya" target="_blank" rel="noopener noreferrer">
+              More on Instagram
+            </a>
+          </div>
+        </header>
 
-        bg-[#FBF6F2]
-
-        py-24 md:py-32
-      "
-    >
-      {/* SOFT GLOW */}
-      <div
-        className="
-          absolute
-          top-20 left-1/2
-          -translate-x-1/2
-
-          w-[600px]
-          h-[600px]
-
-          rounded-full
-
-          bg-primaryColor/5
-
-          blur-3xl
-        "
-      />
-
-      <div className="relative max-w-7xl mx-auto px-5 md:px-6">
-        {/* ================= HEADING ================= */}
-        <div className="text-center mb-20 md:mb-24">
-          <p className="text-[11px] tracking-[0.35em] uppercase text-gray-400 mb-4">
-            SELECTED WORK
-          </p>
-
-          <h2
-            className="
-              text-4xl
-              sm:text-5xl
-              md:text-7xl
-uppercase
-              font-accent
-              text-primaryColor
-
-              tracking-tighter
-
-            "
-          >
-            Portfolio
-          </h2>
-        </div>
-
-        {/* ================= INSTAGRAM LINK ================= */}
-        <div className="flex justify-center -mt-12 mb-14 md:-mt-16 md:mb-16">
-          <a
-            href="https://www.instagram.com/artistryby__shreya"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-    group
-    inline-flex
-    items-center
-    gap-2
-    text-sm
-    text-gray-500
-    transition-all
-    duration-300
-    hover:text-primaryColor
-  "
-          >
-            <span className="border-b border-gray-300 pb-0.5 group-hover:border-primaryColor">
-              Explore more work on Instagram
-            </span>
-
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M7 17L17 7M7 7h10v10"
-              />
-            </svg>
-          </a>
-        </div>
-
-        {/* ================= FILTERS ================= */}
-        <div
-          className="
-            flex items-center justify-start
-
-            gap-3 md:gap-4
-
-            overflow-x-auto
-
-            scrollbar-hide
-
-            pb-3 mb-14 md:mb-20
-          "
-        >
-          {categories.map((cat) => {
-            const active = activeCategory === cat;
-
-            return (
+        <div className="portfolio-toolbar">
+          <div className="portfolio-toolbar-heading">
+            <p className="portfolio-eyebrow">The portfolio</p>
+            <span>{filteredItems.length} {filteredItems.length === 1 ? "look" : "looks"}</span>
+          </div>
+          <div className="portfolio-filters" aria-label="Filter portfolio by category">
+            {categories.map((category) => (
               <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`
-                  whitespace-nowrap
-
-                  px-5 py-2.5
-
-                  text-sm
-
-                  border
-
-                  transition-all duration-300
-
-                  ${
-                    active
-                      ? `
-                        bg-primaryColor
-                        text-white
-                        border-primaryColor
-
-                        shadow-[0_10px_30px_rgba(115,74,113,0.18)]
-                      `
-                      : `
-                        bg-white/70
-                        backdrop-blur-xl
-
-                        border-black/5
-
-                        text-gray-500
-
-                        hover:border-primaryColor/20
-                        hover:text-primaryColor
-                      `
-                  }
-                `}
+                key={category}
+                type="button"
+                className={activeCategory === category ? "is-active" : ""}
+                onClick={() => setActiveCategory(category)}
+                aria-pressed={activeCategory === category}
               >
-                {cat}
+                {category}
               </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="portfolio-gallery">
+          {filteredItems.map((item, index) => {
+            const label = item.category === "All" ? "Makeup" : item.category;
+            return (
+              <article className="portfolio-card" key={item.image}>
+                <div className="portfolio-card-image">
+                  <button
+                    className="portfolio-open-look"
+                    type="button"
+                    aria-label={`View ${label} look ${index + 1} larger`}
+                    onClick={(event) => {
+                      openerRef.current = event.currentTarget;
+                      setZoomed(false);
+                      setSelectedLook({ image: item.image, label: `${label} look ${index + 1}` });
+                    }}
+                  >
+                    <img src={item.image} alt={`${label} look ${index + 1}`} loading="lazy" />
+                  </button>
+                </div>
+                <div className="portfolio-card-caption">
+                  <span>{label}</span>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                </div>
+              </article>
             );
           })}
         </div>
 
-        {/* ================= GRID ================= */}
-        <div
-          className="
-            grid
-            grid-cols-1
-            sm:grid-cols-2
-            lg:grid-cols-3
-
-            gap-5 md:gap-6
-
-            md:auto-rows-[260px]
-          "
-        >
-          {filteredItems.map((item, index) => (
-            <div
-              key={index}
-              className={`
-                group
-                relative
-
-                overflow-hidden
-
-                bg-white
-                border-2px
-                border-bg-gray
-
-                shadow-[0_10px_40px_rgba(0,0,0,0.05)]
-
-                aspect-[3/4]
-                md:aspect-auto
-
-                transition-all duration-700
-
-                hover:-translate-y-1  
-
-                ${aspectClasses[item.aspect]}
-              `}
-            >
-              {/* IMAGE */}
-              <img
-                src={item.image}
-                alt={item.title}
-                loading="lazy"
-                className="
-                  w-full h-full
-
-                  object-cover
-
-                  transition-transform duration-[1200ms]
-
-                  group-hover:scale-[1.06]
-                "
-              />
-
-              {/* OVERLAY */}
-              <div
-                className="
-                  absolute inset-0
-
-                  bg-gradient-to-t
-                  from-black/70
-                  via-black/10
-                  to-transparent
-
-                  opacity-90
-                "
-              />
-
-              {/* TOP TAG */}
-              {activeCategory !== "All" && (
-                <div className="absolute top-4 left-4">
-                  <span
-                    className="
-        px-3 py-1.5
-        text-[10px]
-        tracking-[0.25em]
-        uppercase
-        bg-white/10
-        backdrop-blur-md
-        border border-white/10
-        text-white
-      "
-                  >
-                    {item.category}
-                  </span>
-                </div>
-              )}
-
-              {/* HOVER GLOW */}
-              <div
-                className="
-                  absolute inset-0
-
-                  border border-white/0
-
-                  group-hover:border-white/20
-
-                  transition-all duration-500
-                "
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* ================= BOTTOM NOTE ================= */}
-        <div className="text-center mt-20">
-          <p
-            className="
-              text-sm
-              text-gray-400
-
-              tracking-wide
-            "
-          >
-            More looks & transformations coming soon.
-          </p>
+        <div className="portfolio-endnote">
+          <p className="portfolio-eyebrow">Your look, your story</p>
+          <h2>Let’s create something beautiful.</h2>
+          <a href="/book-appointment">Enquire about your look</a>
         </div>
       </div>
+      {selectedLook && createPortal(
+        <div className="portfolio-lightbox" role="dialog" aria-modal="true" aria-label={selectedLook.label}>
+          <div className="portfolio-lightbox-controls">
+            <button ref={closeButtonRef} type="button" aria-label="Close image" onClick={() => setSelectedLook(null)}><X size={22} /></button>
+            <button type="button" aria-label={zoomed ? "Zoom out" : "Zoom in"} aria-pressed={zoomed} onClick={() => setZoomed((value) => !value)}>
+              {zoomed ? <ZoomOut size={22} /> : <ZoomIn size={22} />}
+            </button>
+          </div>
+          <div className={`portfolio-lightbox-image${zoomed ? " is-zoomed" : ""}`} onClick={(event) => {
+            if (event.target === event.currentTarget) setSelectedLook(null);
+          }}>
+            <img src={selectedLook.image} alt={selectedLook.label} />
+          </div>
+          <div className="portfolio-lightbox-navigation">
+            <button type="button" aria-label="Previous look" disabled={selectedIndex <= 0} onClick={() => showLook(selectedIndex - 1)}><ChevronLeft size={22} /></button>
+            <span>{selectedIndex + 1} / {filteredItems.length}</span>
+            <button type="button" aria-label="Next look" disabled={selectedIndex >= filteredItems.length - 1} onClick={() => showLook(selectedIndex + 1)}><ChevronRight size={22} /></button>
+          </div>
+        </div>,
+        document.body,
+      )}
     </section>
   );
 };

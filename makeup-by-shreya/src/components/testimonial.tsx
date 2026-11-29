@@ -27,61 +27,37 @@ const testimonials = [
 const Testimonials = () => {
   const [current, setCurrent] = useState(0);
   const sliderRef = useRef<HTMLDivElement>(null);
-  const dragStart = useRef<{ x: number; scrollLeft: number } | null>(null);
 
   const updateCurrentSlide = () => {
     const slider = sliderRef.current;
     if (!slider) return;
 
-    const sliderCenter = slider.scrollLeft + slider.clientWidth / 2;
+    const sliderLeft = slider.getBoundingClientRect().left;
     const slides = Array.from(slider.children) as HTMLElement[];
-    const closestIndex = slides.reduce((closest, slide, index) => {
-      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-      const closestSlide = slides[closest];
-      const closestCenter = closestSlide.offsetLeft + closestSlide.offsetWidth / 2;
-
-      return Math.abs(slideCenter - sliderCenter) <
-        Math.abs(closestCenter - sliderCenter)
+    const closest = slides.reduce((best, slide, index) =>
+      Math.abs(slide.getBoundingClientRect().left - sliderLeft) <
+      Math.abs(slides[best].getBoundingClientRect().left - sliderLeft)
         ? index
-        : closest;
-    }, 0);
-
-    setCurrent(closestIndex);
+        : best, 0);
+    setCurrent(closest);
   };
 
-  const startDragging = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse") return;
-    dragStart.current = {
-      x: event.clientX,
-      scrollLeft: event.currentTarget.scrollLeft,
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const dragSlider = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragStart.current) return;
-    event.currentTarget.scrollLeft =
-      dragStart.current.scrollLeft - (event.clientX - dragStart.current.x);
-  };
-
-  const stopDragging = () => {
-    dragStart.current = null;
+  const goToSlide = (index: number) => {
+    const slider = sliderRef.current;
+    const slide = slider?.children[index] as HTMLElement | undefined;
+    if (!slider || !slide) return;
+    slider.scrollTo({
+      left: slider.scrollLeft + slide.getBoundingClientRect().left - slider.getBoundingClientRect().left,
+      behavior: "smooth",
+    });
   };
 
   return (
-    <section
-      id="testimonials"
-      className="relative overflow-hidden bg-[#F4EBE5] py-20 md:py-28"
-    >
-      <div className="relative mx-auto max-w-[1500px]">
-        <div className="mb-12 px-6 text-center md:mb-16">
-          <div className="mb-5 flex items-center justify-center gap-4">
-            <p className="text-[11px] tracking-[0.35em] uppercase text-[#5D5D5D]/50 ">
-              Love Notes
-            </p>
-          </div>
-
-          <h2 className="font-accent text-4xl tracking-tight text-primaryColor sm:text-5xl md:text-7xl">
+    <section id="testimonials" className="home-section relative overflow-hidden bg-[#F4EBE5]">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-12 lg:px-16">
+        <div className="mb-7 text-center md:mb-9">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-primaryColor/55">Love Notes</p>
+          <h2 className="mt-3 font-accent text-4xl tracking-tight text-primaryColor sm:text-5xl md:text-6xl">
             WORDS FROM MY CLIENTS
           </h2>
         </div>
@@ -89,72 +65,44 @@ const Testimonials = () => {
         <div
           ref={sliderRef}
           onScroll={updateCurrentSlide}
-          onPointerDown={startDragging}
-          onPointerMove={dragSlider}
-          onPointerUp={stopDragging}
-          onPointerCancel={stopDragging}
-          onPointerLeave={stopDragging}
-          className="scrollbar-hide flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto px-[6vw] pb-10 active:cursor-grabbing md:gap-8 md:px-[14vw]"
+          className="scrollbar-hide flex snap-x snap-mandatory gap-3 overflow-x-auto md:grid md:grid-cols-3 md:gap-4 md:overflow-visible"
           aria-label="Client testimonials"
+          tabIndex={0}
         >
-          {testimonials.map((testimonial, index) => (
+          {testimonials.map((testimonial) => (
             <article
               key={testimonial.id}
-              className="relative flex min-h-[440px] w-[88vw] flex-none snap-center flex-col justify-between overflow-hidden border border-white/70 bg-[#FFFCFA] px-7 py-10 shadow-[0_24px_70px_rgba(79,45,75,0.10)] sm:px-12 md:min-h-[480px] md:w-[68vw] md:max-w-4xl md:px-16 md:py-14"
+              className="flex w-[88%] flex-none snap-start flex-col border border-primaryColor/10 bg-[#FFFCFA] p-6 sm:w-[70%] md:w-auto md:p-7"
             >
-              <div className="absolute right-6 top-3 font-serif text-[8rem] leading-none text-primaryColor/[0.06] md:right-10 md:text-[11rem]">
-                “
+              <div className="flex items-center justify-between">
+                <span aria-hidden="true" className="font-accent text-5xl leading-[0.7] text-primaryColor/35">“</span>
+                <span className="text-xs tracking-[0.15em] text-[#B68B72]" aria-label="5 out of 5 stars">★★★★★</span>
               </div>
-              <div className="absolute left-0 top-0 h-full w-1 bg-primaryColor" />
-
-              <div className="relative">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-[0.32em] text-primaryColor/45">
-                    Client Story
-                  </span>
-                  <span className="font-accent text-sm text-primaryColor/35">
-                    0{index + 1}
-                  </span>
-                </div>
-
-                <p className="mt-12 max-w-3xl font-accent text-xl leading-[1.5] text-[#3D2C38] sm:text-3xl md:text-[2.15rem] md:leading-[1.55]">
-                  “{testimonial.message}”
-                </p>
-              </div>
-
-              <div className="relative mt-10 flex items-end justify-between border-t border-primaryColor/10 pt-7">
-                <div>
-                  <h3 className="font-accent text-2xl text-primaryColor md:text-3xl">
-                    {testimonial.name}
-                  </h3>
-                  <p className="mt-2 text-[10px] uppercase tracking-[0.28em] text-[#6E5C68]/55">
-                    {testimonial.occasion}
-                  </p>
-                </div>
-                <div className="text-sm tracking-[0.2em] text-[#B68B72]" aria-label="5 out of 5 stars">
-                  ★★★★★
-                </div>
+              <p className="my-6 flex-1 font-accent text-xl leading-[1.45] text-[#3D2C38] lg:text-[1.4rem]">
+                {testimonial.message}
+              </p>
+              <div className="border-t border-primaryColor/10 pt-4">
+                <h3 className="font-accent text-xl text-primaryColor">{testimonial.name}</h3>
+                <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#6E5C68]/70">{testimonial.occasion}</p>
               </div>
             </article>
           ))}
         </div>
 
-        <div className="flex items-center justify-center gap-3" aria-hidden="true">
+        <div className="mt-5 flex items-center justify-center gap-2 md:hidden" aria-label="Choose a testimonial">
           {testimonials.map((testimonial, index) => (
-            <span
+            <button
               key={testimonial.id}
-              className={`h-px transition-all duration-500 ${
-                current === index
-                  ? "w-12 bg-primaryColor"
-                  : "w-5 bg-primaryColor/20"
-              }`}
-            />
+              type="button"
+              onClick={() => goToSlide(index)}
+              aria-label={`Show ${testimonial.name}'s testimonial`}
+              aria-current={current === index ? "true" : undefined}
+              className="flex h-8 w-8 items-center justify-center"
+            >
+              <span className={`h-1.5 w-1.5 rounded-full transition-colors ${current === index ? "bg-primaryColor" : "bg-primaryColor/25"}`} />
+            </button>
           ))}
         </div>
-
-        <p className="mt-5 text-center text-[9px] uppercase tracking-[0.3em] text-primaryColor/35">
-          Swipe or drag to explore
-        </p>
       </div>
     </section>
   );

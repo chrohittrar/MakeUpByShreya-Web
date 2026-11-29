@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 
 import AboutMe from "./pages/about-me";
@@ -13,14 +13,19 @@ import Portfolio from "./pages/portfolio";
 import PrivacyPolicy from "./pages/privacy-policy";
 import ScrollToTop from "./components/scroll-to-top";
 import TermsOfUse from "./pages/terms-of-use";
-import InvoiceGenerator from "./pages/invoice-generator";
+import ClientPortal from "./pages/client-portal";
+import Services from "./pages/services";
+
+const InvoiceGenerator = lazy(() => import("./pages/invoice-generator"));
+const QuotationGenerator = lazy(() => import("./pages/quotation-generator"));
+const Admin = lazy(() => import("./pages/admin"));
 
 import { initGA, pageView } from "./utils/analytics";
 
 const App = () => {
   const [loading, setLoading] = useState(true);
   const location = useLocation();
-  const isInvoiceStudio = location.pathname === "/invoice-generator";
+  const isInvoiceStudio = ["/invoice-generator", "/quotation-generator"].includes(location.pathname);
 
   // Loader
   useEffect(() => {
@@ -41,13 +46,13 @@ const App = () => {
   if (loading) return <Loader />;
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className={isInvoiceStudio ? "flex flex-col min-h-screen" : "luxury-site flex flex-col min-h-screen"}>
       <ScrollToTop />
 
       {!isInvoiceStudio && <Navbar />}
 
       <main className="flex-grow">
-        <Routes>
+        <Suspense fallback={<Loader />}><Routes>
           <Route path="/" element={<Home />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/about" element={<AboutMe />} />
@@ -57,7 +62,11 @@ const App = () => {
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-use" element={<TermsOfUse />} />
           <Route path="/invoice-generator" element={<InvoiceGenerator />} />
-        </Routes>
+          <Route path="/quotation-generator" element={<QuotationGenerator />} />
+          <Route path="/my-booking" element={<ClientPortal />} />
+          <Route path="/services/:service" element={<Services />} />
+          <Route path="/admin-services" element={<Admin />} />
+        </Routes></Suspense>
       </main>
 
       {!isInvoiceStudio && <Footer />}

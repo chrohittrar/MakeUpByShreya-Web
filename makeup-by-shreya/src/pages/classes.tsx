@@ -1,5 +1,5 @@
 import { useState } from "react";
-import classbg from "../assets/classbg.png";
+import classbg from "../assets/optimized/classes.jpg";
 
 const Classes = () => {
   const [mode, setMode] = useState<"online" | "offline">("offline");
@@ -30,7 +30,7 @@ const Classes = () => {
   ];
 
   const sessionDetails = [
-    mode === "offline" ? "In-person training" : "Live interactive session",
+    mode === "offline" ? "In-person lesson" : "Live interactive session",
     "One-to-one guidance",
     mode === "offline" ? "Hands-on learning" : "Flexible access",
   ];
@@ -38,22 +38,19 @@ const Classes = () => {
   const classPrice = mode === "online" ? "1,999" : "10,000";
 
   return (
-    <section className="overflow-hidden bg-[#FCF8F5] font-sans text-[#2B1E14]">
+    <section className="classes-page overflow-hidden bg-[#FCF8F5] font-sans text-[#2B1E14]">
       <div className="bg-[#FCF8F5]">
         <div className="mx-auto max-w-7xl px-6 pb-20 pt-28 sm:px-10 md:pb-28 lg:px-16 lg:pt-32">
-          <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+          <div className="class-hero grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
             <div className="order-1 max-w-xl">
-              <p className="mb-14 flex items-center gap-3 text-[10px] uppercase tracking-[0.34em] text-[#867A74]">
+              <p className="mb-8 flex items-center gap-3 text-[10px] uppercase tracking-[0.34em] text-[#867A74]">
                 <span className="h-px w-8 bg-[#C98963]" />
                 With Shreya Singh
               </p>
 
-              <h1 className="font-cursive text-3xl leading-[0.96] text-[#2B1E14] sm:text-5xl md:text-6xl">
-                A little ritual
+              <h1 className="font-accent text-5xl leading-[0.98] text-[#2B1E14] sm:text-6xl md:text-7xl">
+                A little ritual <span className="text-[#A56C52]">in self expression.</span>
               </h1>
-                <span className="mt-1 block text-3xl tracking-tight text-[#C98963] font-accent sm:text-4xl md:text-5xl">
-                  in self expression.
-                </span>
 
               <p className="mt-8 max-w-lg text-[15px] leading-8 text-[#867A74] md:text-base">
                 A private makeup lesson designed around your features, your style,
@@ -62,7 +59,7 @@ const Classes = () => {
 
               <div className="mt-10 border-y border-[#8C8478]/20 py-5">
                 <p className="mb-4 text-[10px] uppercase tracking-[0.28em] text-[#867A74]">
-                  Choose your setting
+                  Choose how you would like to learn
                 </p>
                 <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm">
                   {(["offline", "online"] as const).map((option) => {
@@ -80,7 +77,7 @@ const Classes = () => {
                             : "border-[#8C8478] text-[#2B1E14] hover:border-[#C98963]"
                         }`}
                       >
-                        {option === "offline" ? "Offline" : "Online"}
+                        {option === "offline" ? "In person" : "Online"}
                       </button>
                     );
                   })}
@@ -91,7 +88,7 @@ const Classes = () => {
                 {sessionDetails.map((detail) => (
                   <p
                     key={detail}
-                    className="border-l border-[#C98963] pl-3 text-s leading-5 text-[#867A74]"
+                    className="border-l border-[#C98963] pl-3 text-sm leading-5 text-[#867A74]"
                   >
                     {detail}
                   </p>
@@ -104,17 +101,22 @@ const Classes = () => {
                     Private lesson
                   </p>
                   <p className="mt-1 text-xs text-[#867A74]">
-                    {mode === "online" ? "Online Class" : "Offline Class"}
+                    {mode === "online" ? "Live online" : "In person"}
                   </p>
                 </div>
                 <p className="font-accent text-3xl text-[#2B1E14]">₹{classPrice}</p>
               </div>
             </div>
+                <div className="class-portrait" style={{ aspectRatio: "1198 / 1800" }}>
+                  <span className="class-portrait-note">Personal · Practical · One-to-one</span>
                   <img
                     src={classbg}
-                    alt="Shreya Singh"
-                    className="h-full w-full object-contain object-bottom p-0"
+                    alt="One-on-one self-makeup class with Shreya Singh"
+                    loading="lazy"
+                    className="inset-0 h-full w-full object-cover object-center"
+                    style={{ position: "absolute" }}
                   />
+                </div>
           </div>
         </div>
       </div>
@@ -138,11 +140,9 @@ const Classes = () => {
             onClick={() => setShowDetails((current) => !current)}
             className="mt-7 inline-flex items-center gap-3 border border-[#C98963] px-6 py-3 text-sm font-medium text-[#2B1E14] transition duration-300 hover:bg-[#C98963] hover:text-[#FCF8F5]"
           >
-            {showDetails ? "Done Exploring" : "Explore"}
+            {showDetails ? "Hide class details" : "Show class details"}
             <svg
-              className={`h-4 w-4 transition-transform duration-300 ${
-                showDetails ? "rotate-180" : ""
-              }`}
+              className={`h-4 w-4 transition-transform duration-300 ${showDetails ? "rotate-180" : ""}`}
               fill="none"
               stroke="currentColor"
               strokeWidth={1.8}
@@ -155,8 +155,7 @@ const Classes = () => {
         </div>
       </div>
 
-      {showDetails && (
-        <div id="class-details" className="bg-[#FCF8F5]">
+      <div id="class-details" className="bg-[#FCF8F5]" hidden={!showDetails}>
           <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 md:py-24 lg:px-16">
             <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
               <div>
@@ -177,7 +176,7 @@ const Classes = () => {
                     <span className="pt-0.5 font-accent text-lg text-[#C98963]">
                       0{index + 1}.
                     </span>
-                    <p className="max-w-[220px] text-s leading-6 text-[#867A74]">
+                    <p className="max-w-[220px] text-sm leading-6 text-[#867A74]">
                       {item}
                     </p>
                   </div>
@@ -210,7 +209,7 @@ const Classes = () => {
                       <h3 className="font-accent text-2xl leading-tight text-[#2B1E14]">
                         {item.title}
                       </h3>
-                      <p className="max-w-sm text-s leading-6 text-[#867A74]">
+                      <p className="max-w-sm text-sm leading-6 text-[#867A74]">
                         {item.text}
                       </p>
                     </article>
@@ -219,8 +218,7 @@ const Classes = () => {
               </div>
             </div>
           </div>
-        </div>
-      )}
+      </div>
 
       <div className="bg-[#F0DED2] px-6 py-20 text-[#2B1E14] sm:px-10 md:py-24 lg:px-16">
         <div className="mx-auto grid max-w-5xl items-end gap-12 lg:grid-cols-[1fr_auto] lg:gap-24">
@@ -231,7 +229,7 @@ const Classes = () => {
             <h2 className="font-accent text-4xl leading-none sm:text-5xl">
               Ready to make it yours?
             </h2>
-            <p className="mt-5 max-w-md text-s leading-7 text-[#867A74]">
+            <p className="mt-5 max-w-md text-sm leading-7 text-[#867A74]">
               A personalized one-on-one experience, made to leave you feeling
               confident in every brushstroke.
             </p>
@@ -245,7 +243,7 @@ const Classes = () => {
 
           <div className="lg:text-right">
             <p className="text-[10px] uppercase tracking-[0.3em] text-[#867A74]">
-              {mode === "online" ? "Online class" : "Offline class"}
+              {mode === "online" ? "Live online" : "In-person lesson"}
             </p>
             <p className="mt-2 font-accent text-5xl tracking-tight sm:text-6xl">₹{classPrice}</p>
             <p className="mt-2 text-xs text-[#867A74]">All-inclusive private lesson</p>
