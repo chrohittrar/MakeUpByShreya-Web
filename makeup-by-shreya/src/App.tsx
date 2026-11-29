@@ -23,14 +23,15 @@ const Admin = lazy(() => import("./pages/admin"));
 import { initGA, pageView } from "./utils/analytics";
 
 const App = () => {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<"visible" | "exiting" | "hidden">("visible");
   const location = useLocation();
   const isInvoiceStudio = ["/invoice-generator", "/quotation-generator"].includes(location.pathname);
 
   // Loader
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1500);
-    return () => clearTimeout(timer);
+    const exitTimer = setTimeout(() => setLoading("exiting"), 1150);
+    const timer = setTimeout(() => setLoading("hidden"), 1500);
+    return () => { clearTimeout(exitTimer); clearTimeout(timer); };
   }, []);
 
   // Initialize Google Analytics once
@@ -43,9 +44,8 @@ const App = () => {
     pageView(location.pathname);
   }, [location.pathname]);
 
-  if (loading) return <Loader />;
-
   return (
+    <>
     <div className={isInvoiceStudio ? "flex flex-col min-h-screen" : "luxury-site flex flex-col min-h-screen"}>
       <ScrollToTop />
 
@@ -71,6 +71,8 @@ const App = () => {
 
       {!isInvoiceStudio && <Footer />}
     </div>
+    {loading !== "hidden" && <Loader exiting={loading === "exiting"} />}
+    </>
   );
 };
 

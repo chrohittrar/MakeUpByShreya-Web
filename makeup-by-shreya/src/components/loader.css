@@ -1,0 +1,53 @@
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #f7f4ef;
+  opacity: 1;
+  transition: opacity .35s ease;
+}
+
+.site-loader.is-exiting { opacity: 0; pointer-events: none; }
+
+.site-loader-mark {
+  display: block;
+  padding-right: .1em;
+  color: #171416;
+  font-family: "Inria Serif", Georgia, serif;
+  font-size: clamp(72px, 16vw, 120px);
+  font-weight: 400;
+  letter-spacing: -.18em;
+  line-height: 1;
+}
+
+.site-loader-mark span {
+  animation-duration: 1.5s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease;
+}
+
+.site-loader-mark span:nth-child(1) { animation-name: site-loader-type-m; }
+.site-loader-mark span:nth-child(2) { animation-name: site-loader-type-b; }
+.site-loader-mark span:nth-child(3) { margin-left: .06em; animation-name: site-loader-type-s; }
+
+@keyframes site-loader-type-m {
+  0%, 100% { opacity: 0; }
+  10%, 88% { opacity: 1; }
+}
+
+@keyframes site-loader-type-b {
+  0%, 18%, 100% { opacity: 0; }
+  28%, 88% { opacity: 1; }
+}
+
+@keyframes site-loader-type-s {
+  0%, 36%, 100% { opacity: 0; }
+  46%, 88% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader-mark span { animation: none; }
+  .site-loader { transition: none; }
+}
