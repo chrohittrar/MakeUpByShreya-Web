@@ -1,13 +1,14 @@
 .about-page { padding: 135px 0 80px; color: var(--ink); }
 .about-shell { width: min(100% - 80px, 1320px); margin: 0 auto; }
 .about-eyebrow { margin: 0; color: #806b78; font-size: 10px; font-weight: 500; letter-spacing: .28em; line-height: 1.5; text-transform: uppercase; }
-.about-intro { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+.about-intro { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding-bottom: 24px; }
 .about-intro h1 { margin: 18px 0 0; color: var(--plum); font-family: "Italiana", Georgia, serif; font-size: clamp(64px, 8vw, 112px); font-weight: 400; line-height: .95; }
 .about-intro h1 em, .about-copy h2 em { font-weight: 400; }
 .about-intro-note { margin: 0 0 5px; color: #806f77; font-size: 12px; line-height: 1.7; text-align: right; }
-.about-story { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); gap: clamp(45px, 8vw, 120px); align-items: center; padding-top: 48px; }
+.about-story { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); gap: clamp(45px, 8vw, 120px); align-items: center; padding-top: 16px; }
 .about-portrait { margin: 0; }
-.about-portrait img { display: block; width: 100%; height: auto; background: #fff; }
+.about-portrait-frame { overflow: hidden; border-radius: 50%; background: var(--ivory); }
+.about-portrait img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center top; transform: translateX(-2%); }
 .about-portrait figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; color: #897c82; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
 .about-copy { max-width: 560px; }
 .about-copy h2 { margin: 20px 0 25px; color: var(--plum); font-family: "Italiana", Georgia, serif; font-size: clamp(42px, 4.3vw, 64px); font-weight: 400; line-height: 1.05; }
@@ -21,10 +22,10 @@
 @media (max-width: 767px) {
   .about-page { padding: 112px 0 55px; }
   .about-shell { width: calc(100% - 36px); }
-  .about-intro { align-items: flex-start; flex-direction: column; gap: 16px; padding-bottom: 28px; }
+  .about-intro { align-items: flex-start; flex-direction: column; gap: 16px; padding-bottom: 12px; }
   .about-intro h1 { margin-top: 14px; font-size: clamp(52px, 12vw, 76px); }
   .about-intro-note { font-size: 12px; text-align: left; }
-  .about-story { grid-template-columns: 1fr; gap: 33px; padding-top: 24px; }
+  .about-story { grid-template-columns: 1fr; gap: 33px; padding-top: 12px; }
   .about-copy h2 { margin: 15px 0 20px; font-size: clamp(40px, 10vw, 55px); }
   .about-body { font-size: 14px; line-height: 1.75; }
   .about-quote { margin-top: 48px; padding: 34px 4px 0; }

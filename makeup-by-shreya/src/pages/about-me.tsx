@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import aboutme from "../assets/optimized/about.jpg";
+import aboutme from "../assets/about-shreya-smile.png";
 import "./about-me.css";
 
 const AboutMe = () => {
@@ -15,7 +15,9 @@ const AboutMe = () => {
         </header>
         <div className="about-story">
           <figure className="about-portrait">
-            <img src={aboutme} alt="Shreya Singh, makeup artist" />
+            <div className="about-portrait-frame">
+              <img src={aboutme} alt="Shreya Singh, makeup artist" />
+            </div>
             <figcaption><span>Shreya Singh</span><span>Makeup artist</span></figcaption>
           </figure>
           <div className="about-copy">

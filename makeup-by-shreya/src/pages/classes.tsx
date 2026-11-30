@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { Check, MapPin, Video } from "lucide-react";
 import classbg from "../assets/optimized/classes.jpg";
+import "./classes.css";
 
 const Classes = () => {
   const [mode, setMode] = useState<"online" | "offline">("offline");
@@ -57,13 +59,16 @@ const Classes = () => {
                 and the routines you will genuinely love to return to.
               </p>
 
-              <div className="mt-10 border-y border-[#8C8478]/20 py-5">
-                <p className="mb-4 text-[10px] uppercase tracking-[0.28em] text-[#867A74]">
-                  Choose how you would like to learn
-                </p>
-                <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm">
+              <div className="class-format">
+                <div className="class-format-heading">
+                  <p>Choose your class</p>
+                  <span>One-to-one lessons</span>
+                </div>
+                <div className="class-format-options" aria-label="Choose your class format">
                   {(["offline", "online"] as const).map((option) => {
                     const isSelected = mode === option;
+                    const isOffline = option === "offline";
+                    const Icon = isOffline ? MapPin : Video;
 
                     return (
                       <button
@@ -71,13 +76,15 @@ const Classes = () => {
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => setMode(option)}
-                        className={`border px-4 py-2 transition-colors duration-300 ${
-                          isSelected
-                            ? "border-[#C98963] bg-[#C98963] text-[#FCF8F5]"
-                            : "border-[#8C8478] text-[#2B1E14] hover:border-[#C98963]"
-                        }`}
+                        className={`class-format-card${isSelected ? " is-selected" : ""}`}
                       >
-                        {option === "offline" ? "In person" : "Online"}
+                        <span className="class-format-card-top">
+                          <Icon size={19} strokeWidth={1.5} aria-hidden="true" />
+                          <span className="class-format-check" aria-hidden="true">{isSelected && <Check size={12} strokeWidth={2} />}</span>
+                        </span>
+                        <span className="class-format-name">{isOffline ? "In person" : "Online"}</span>
+                        <span className="class-format-description">{isOffline ? "Hands-on learning" : "Live interactive session"}</span>
+                        <span className="class-format-price">₹{isOffline ? "10,000" : "1,999"}</span>
                       </button>
                     );
                   })}
@@ -95,17 +102,6 @@ const Classes = () => {
                 ))}
               </div>
 
-              <div className="mt-9 flex items-end justify-between border-t border-[#8C8478]/20 pt-5">
-                <div>
-                  <p className="text-[12px] uppercase tracking-[0.28em] text-[#867A74]">
-                    Private lesson
-                  </p>
-                  <p className="mt-1 text-xs text-[#867A74]">
-                    {mode === "online" ? "Live online" : "In person"}
-                  </p>
-                </div>
-                <p className="font-accent text-3xl text-[#2B1E14]">₹{classPrice}</p>
-              </div>
             </div>
                 <div className="class-portrait" style={{ aspectRatio: "1198 / 1800" }}>
                   <span className="class-portrait-note">Personal · Practical · One-to-one</span>
