@@ -15,6 +15,7 @@
 .portfolio-filters button:hover { color: var(--plum); }
 .portfolio-filters button.is-active { border-color: var(--plum); background: var(--plum); color: white; }
 .portfolio-filters button:focus-visible, .portfolio-card button:focus-visible, .portfolio-page a:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+.portfolio-status { margin: 20px 0 0; color: #766c71; font-size: 13px; line-height: 1.5; }
 .portfolio-gallery { columns: 3; column-gap: 22px; padding-top: 28px; }
 .portfolio-card { display: inline-block; width: 100%; margin: 0 0 24px; break-inside: avoid; vertical-align: top; }
 .portfolio-card-image { position: relative; overflow: hidden; background: #e9e1d8; }

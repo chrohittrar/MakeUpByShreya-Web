@@ -3,6 +3,7 @@ import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
 import { ArrowLeft, Download, LoaderCircle, Plus, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import AccountControl from "../components/AccountControl";
 import invoiceBrand from "../assets/invoice-brand.png";
 import waxStamp from "../assets/invoice-wax-stamp.png";
 import "./invoice-generator.css";
@@ -139,10 +140,10 @@ const InvoiceGenerator = () => {
     <main className="invoice-workspace">
       <header className="invoice-toolbar">
         <div>
-          <Link to="/" className="invoice-back"><ArrowLeft size={16} /> Back to website</Link>
+          <div className="invoice-back-links"><Link to="/admin-services" className="invoice-back"><ArrowLeft size={16} /> Back to tools</Link><AccountControl disabled={downloading} /></div>
           <h1>Invoice designer</h1>
           <p>Fill in the details. Your invoice updates instantly.</p>
-          <p><Link to="/quotation-generator">Create a booking quotation</Link></p>
+          <p><Link to="/booking-confirmation">Create a booking confirmation</Link></p>
         </div>
         <button className="invoice-download" onClick={downloadPdf} disabled={downloading || !invoiceNumber}>
           {downloading ? <LoaderCircle className="invoice-spinner" size={18} /> : <Download size={18} />}

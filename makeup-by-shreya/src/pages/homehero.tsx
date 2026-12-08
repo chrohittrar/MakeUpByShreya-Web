@@ -1,14 +1,16 @@
 import { ArrowDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import homebgimage from "../assets/optimized/home-hero.jpg";
+import { fallbackOnImageError, siteImageAlt, useSiteImages } from "../utils/use-site-images";
 
 const HomeHero = () => {
   const navigate = useNavigate();
+  const images = useSiteImages();
   return (
     <section id="home" className="editorial-hero">
       <img
-        src={homebgimage}
-        alt="Luxury bridal makeup by Shreya"
+        src={images["home-hero"]}
+        onError={(event) => fallbackOnImageError(event, "home-hero")}
+        alt={siteImageAlt(images["home-hero"], "home-hero", "Luxury bridal makeup by Shreya")}
         fetchPriority="high"
         className="editorial-hero-image"
       />

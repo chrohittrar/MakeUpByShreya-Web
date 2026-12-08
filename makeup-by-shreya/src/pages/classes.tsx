@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Check, MapPin, Video } from "lucide-react";
-import classbg from "../assets/optimized/classes.jpg";
+import { fallbackOnImageError, siteImageAlt, useSiteImages } from "../utils/use-site-images";
 import "./classes.css";
 
 const Classes = () => {
+  const images = useSiteImages();
   const [mode, setMode] = useState<"online" | "offline">("offline");
   const [showDetails, setShowDetails] = useState(false);
 
@@ -106,8 +107,9 @@ const Classes = () => {
                 <div className="class-portrait" style={{ aspectRatio: "1198 / 1800" }}>
                   <span className="class-portrait-note">Personal · Practical · One-to-one</span>
                   <img
-                    src={classbg}
-                    alt="One-on-one self-makeup class with Shreya Singh"
+                    src={images.classes}
+                    onError={(event) => fallbackOnImageError(event, "classes")}
+                    alt={siteImageAlt(images.classes, "classes", "One-on-one self-makeup class with Shreya Singh")}
                     loading="lazy"
                     className="inset-0 h-full w-full object-cover object-center"
                     style={{ position: "absolute" }}

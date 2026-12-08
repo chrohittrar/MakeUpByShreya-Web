@@ -1,36 +1,41 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
+import { listPortfolioPhotos, type PortfolioPhoto } from "../utils/portfolio-photos";
+import { isSupabaseConfigured } from "../utils/supabase";
 import "./portfolio.css";
-
-const modules = import.meta.glob(
-  "../assets/portfolio-optimized/*.{jpg,jpeg,webp}",
-  { eager: true },
-) as Record<string, { default: string }>;
 
 type Category = "All" | "Bridal" | "Pre-Bridal";
 
 const categories: Category[] = ["All", "Bridal", "Pre-Bridal"];
 
-const getCategoryFromPath = (path: string): Category => {
-  const fileName = path.split("/").pop()?.toLowerCase().trim() ?? "";
-  if (/pre[\s_-]*bridal/.test(fileName)) return "Pre-Bridal";
-  if (/bridal/.test(fileName)) return "Bridal";
-  return "All";
-};
-
-const portfolioItems = Object.entries(modules).map(([path, mod]) => ({
-  image: mod.default,
-  category: getCategoryFromPath(path),
-}));
-
 const Portfolio = () => {
   const [activeCategory, setActiveCategory] = useState<Category>("Bridal");
+  const [uploadedPhotos, setUploadedPhotos] = useState<PortfolioPhoto[]>([]);
+  const [photoStatus, setPhotoStatus] = useState<"loading" | "ready" | "error">(
+    isSupabaseConfigured ? "loading" : "error",
+  );
   const [selectedLook, setSelectedLook] = useState<{ image: string; label: string } | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const isLightboxOpen = selectedLook !== null;
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let cancelled = false;
+    listPortfolioPhotos()
+      .then((photos) => {
+        if (!cancelled) {
+          setUploadedPhotos(photos);
+          setPhotoStatus("ready");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setPhotoStatus("error");
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     if (!isLightboxOpen) return;
@@ -61,18 +66,23 @@ const Portfolio = () => {
     };
   }, [isLightboxOpen]);
 
+  const portfolioItems = useMemo<{ image: string; category: Category | "Other" }[]>(
+    () => uploadedPhotos.map((photo) => ({ image: photo.url, category: photo.category })),
+    [uploadedPhotos],
+  );
+
   const filteredItems = useMemo(
     () => activeCategory === "All"
       ? portfolioItems
       : portfolioItems.filter((item) => item.category === activeCategory),
-    [activeCategory],
+    [activeCategory, portfolioItems],
   );
 
   const selectedIndex = filteredItems.findIndex((item) => item.image === selectedLook?.image);
   const showLook = (index: number) => {
     const item = filteredItems[index];
     if (!item) return;
-    const label = item.category === "All" ? "Makeup" : item.category;
+    const label = item.category === "Other" ? "Makeup" : item.category;
     setZoomed(false);
     setSelectedLook({ image: item.image, label: `${label} look ${index + 1}` });
   };
@@ -106,7 +116,7 @@ const Portfolio = () => {
         <div className="portfolio-toolbar">
           <div className="portfolio-toolbar-heading">
             <p className="portfolio-eyebrow">The portfolio</p>
-            <span>{filteredItems.length} {filteredItems.length === 1 ? "look" : "looks"}</span>
+            {photoStatus === "ready" && <span>{filteredItems.length} {filteredItems.length === 1 ? "look" : "looks"}</span>}
           </div>
           <div className="portfolio-filters" aria-label="Filter portfolio by category">
             {categories.map((category) => (
@@ -123,9 +133,12 @@ const Portfolio = () => {
           </div>
         </div>
 
+        {photoStatus === "loading" && <p className="portfolio-status" role="status">Loading the latest looks…</p>}
+        {photoStatus === "error" && <p className="portfolio-status" role="status">Looks could not be loaded. Please try again later.</p>}
+        {photoStatus === "ready" && filteredItems.length === 0 && <p className="portfolio-status" role="status">There are no looks in this category yet.</p>}
         <div className="portfolio-gallery">
           {filteredItems.map((item, index) => {
-            const label = item.category === "All" ? "Makeup" : item.category;
+            const label = item.category === "Other" ? "Makeup" : item.category;
             return (
               <article className="portfolio-card" key={item.image}>
                 <div className="portfolio-card-image">

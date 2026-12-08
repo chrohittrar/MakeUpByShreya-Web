@@ -2,3 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /invoice-generator
+Disallow: /booking-confirmation
+Disallow: /future-appointments
+Disallow: /photo-manager
+Disallow: /admin-services

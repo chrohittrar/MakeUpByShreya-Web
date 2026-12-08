@@ -3,6 +3,7 @@ import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
 import { ArrowLeft, Download, Globe, LoaderCircle, Plus, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import AccountControl from "../components/AccountControl";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import quotationReference from "../assets/quotation-template-reference.png";
 import waxStamp from "../assets/invoice-wax-stamp.png";
@@ -133,7 +134,7 @@ const QuotationGenerator = () => {
   return (
     <main className="quotation-workspace">
       <header className="quotation-toolbar">
-        <div><div className="quotation-back-links"><Link to="/"><ArrowLeft size={15} /> Back to website</Link><Link to="/invoice-generator">Invoice designer</Link></div><h1>Quotation designer</h1><p>Create a personalised booking quotation. All details can be left blank.</p></div>
+        <div><div className="quotation-back-links"><Link to="/admin-services"><ArrowLeft size={15} /> Back to tools</Link><AccountControl disabled={downloading} /></div><h1>Quotation designer</h1><p>Create a personalised booking quotation. All details can be left blank.</p></div>
         <button className="quotation-download" onClick={downloadPdf} disabled={downloading}>{downloading ? <LoaderCircle className="quotation-spinner" size={18} /> : <Download size={18} />}{downloading ? "Preparing PDF..." : "Download PDF"}</button>
       </header>
       {downloadError && <p className="quotation-error" role="alert">Could not create the PDF. Please try again.</p>}

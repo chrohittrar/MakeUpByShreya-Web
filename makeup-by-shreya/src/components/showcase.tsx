@@ -1,35 +1,33 @@
 import { Link } from "react-router-dom";
 
-import bridal_12 from "../assets/portfolio-optimized/bridal_12.jpg";
-import prebridalrituals1 from "../assets/portfolio-optimized/prebridalrituals1.jpg";
-import showcase_2 from "../assets/portfolio-optimized/showcase_2.jpg";
-import prebridal_12 from "../assets/portfolio-optimized/prebridal_12.jpg";
+import { fallbackOnImageError, siteImageAlt, useSiteImages } from "../utils/use-site-images";
 import "./showcase.css";
 
 const showcaseImages = [
   {
-    image: bridal_12,
+    slot: "showcase-1" as const,
     title: "Soft Bridal Glam",
     category: "Bridal",
   },
   {
-    image: prebridalrituals1,
+    slot: "showcase-2" as const,
     title: "Elegant Cocktail",
     category: "Cocktail",
   },
   {
-    image: showcase_2,
+    slot: "showcase-3" as const,
     title: "Engagement Elegance",
     category: "Engagement",
   },
   {
-    image: prebridal_12,
+    slot: "showcase-4" as const,
     title: "Haldi Glow",
     category: "Haldi",
   },
 ];
 
 const Showcase = () => {
+  const images = useSiteImages();
   return (
     <section
       id="showcase"
@@ -81,8 +79,9 @@ const Showcase = () => {
             >
               {/* IMAGE */}
               <img
-                src={item.image}
-                alt={item.title}
+                src={images[item.slot]}
+                onError={(event) => fallbackOnImageError(event, item.slot)}
+                alt={siteImageAlt(images[item.slot], item.slot, item.title)}
                 loading="lazy"
                 className={`
                   w-full h-full
@@ -117,7 +116,7 @@ const Showcase = () => {
             to="/portfolio"
             className="signature-explore w-[78vw] sm:w-[58vw] md:w-[38vw] lg:w-[28vw] xl:w-[22vw] h-[420px] sm:h-[490px] md:h-[560px] lg:h-[630px]"
           >
-            <img src={bridal_12} alt="" loading="lazy" />
+            <img src={images["showcase-1"]} onError={(event) => fallbackOnImageError(event, "showcase-1")} alt="" loading="lazy" />
             <span>Explore more</span>
           </Link>
         </div>

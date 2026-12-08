@@ -1,0 +1,7 @@
+.owner-account-wrap { max-width: 100%; }
+.owner-account { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; max-width: 100%; color: #6e5967; font: 500 12px/1.4 "DM Sans", sans-serif; }
+.owner-account .owner-account-email { display: inline; max-width: 240px; margin: 0; overflow: hidden; color: inherit; font: inherit; letter-spacing: 0; text-overflow: ellipsis; text-transform: none; white-space: nowrap; }
+.owner-account .owner-account-button { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 7px 11px; border: 1px solid #d9cbd3; border-radius: 999px; background: #fffdfb; color: #68475f; font: 600 11px/1.3 "DM Sans", sans-serif; cursor: pointer; }
+.owner-account .owner-account-button:disabled { opacity: .55; cursor: not-allowed; }
+.owner-account-wrap .owner-account-error { margin: 5px 0 0; color: #9a3349; font: 12px/1.4 "DM Sans", sans-serif; }
+@media (max-width: 540px) { .owner-account .owner-account-email { max-width: 170px; } }

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Outlet, Route, Routes, useLocation } from "react-router-dom";
 
 import AboutMe from "./pages/about-me";
 import BookAppointment from "./pages/book-appointment";
@@ -15,17 +15,21 @@ import ScrollToTop from "./components/scroll-to-top";
 import TermsOfUse from "./pages/terms-of-use";
 import ClientPortal from "./pages/client-portal";
 import Services from "./pages/services";
+import OwnerGate from "./components/OwnerGate";
 
 const InvoiceGenerator = lazy(() => import("./pages/invoice-generator"));
 const QuotationGenerator = lazy(() => import("./pages/quotation-generator"));
+const BookingConfirmation = lazy(() => import("./pages/booking-confirmation"));
 const Admin = lazy(() => import("./pages/admin"));
+const FutureAppointments = lazy(() => import("./pages/future-appointments"));
+const PhotoManager = lazy(() => import("./pages/photo-manager"));
 
 import { initGA, pageView } from "./utils/analytics";
 
 const App = () => {
   const [loading, setLoading] = useState<"visible" | "exiting" | "hidden">("visible");
   const location = useLocation();
-  const isInvoiceStudio = ["/invoice-generator", "/quotation-generator"].includes(location.pathname);
+  const isInvoiceStudio = ["/invoice-generator", "/quotation-generator", "/booking-confirmation", "/future-appointments", "/photo-manager", "/admin-services"].includes(location.pathname);
 
   // Loader
   useEffect(() => {
@@ -41,8 +45,8 @@ const App = () => {
 
   // Track page changes
   useEffect(() => {
-    pageView(location.pathname);
-  }, [location.pathname]);
+    if (!isInvoiceStudio) pageView(location.pathname);
+  }, [isInvoiceStudio, location.pathname]);
 
   return (
     <>
@@ -61,11 +65,16 @@ const App = () => {
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-use" element={<TermsOfUse />} />
-          <Route path="/invoice-generator" element={<InvoiceGenerator />} />
-          <Route path="/quotation-generator" element={<QuotationGenerator />} />
           <Route path="/my-booking" element={<ClientPortal />} />
           <Route path="/services/:service" element={<Services />} />
-          <Route path="/admin-services" element={<Admin />} />
+          <Route element={<OwnerGate><Outlet /></OwnerGate>}>
+            <Route path="/admin-services" element={<Admin />} />
+            <Route path="/invoice-generator" element={<InvoiceGenerator />} />
+            <Route path="/quotation-generator" element={<QuotationGenerator />} />
+            <Route path="/booking-confirmation" element={<BookingConfirmation />} />
+            <Route path="/future-appointments" element={<FutureAppointments />} />
+            <Route path="/photo-manager" element={<PhotoManager />} />
+          </Route>
         </Routes></Suspense>
       </main>
 

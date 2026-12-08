@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
-import aboutme from "../assets/about-shreya-smile.png";
+import { fallbackOnImageError, siteImageAlt, useSiteImages } from "../utils/use-site-images";
 import "./about-me.css";
 
 const AboutMe = () => {
+  const images = useSiteImages();
   return (
     <section id="about-me" className="about-page">
       <div className="about-shell">
@@ -16,7 +17,7 @@ const AboutMe = () => {
         <div className="about-story">
           <figure className="about-portrait">
             <div className="about-portrait-frame">
-              <img src={aboutme} alt="Shreya Singh, makeup artist" />
+              <img src={images.about} onError={(event) => fallbackOnImageError(event, "about")} alt={siteImageAlt(images.about, "about", "Shreya Singh, makeup artist")} />
             </div>
             <figcaption><span>Shreya Singh</span><span>Makeup artist</span></figcaption>
           </figure>
