@@ -1,27 +1,28 @@
+import Box from "@mui/material/Box";
 // src/pages/terms-of-use.tsx
 
 const TermsOfUse = () => {
   return (
-    <section className="bg-[#FBF6F2] py-28 md:py-36">
-      <div className="max-w-4xl mx-auto px-6">
+    <Box component="section" className="bg-[#FBF6F2] py-28 md:py-36">
+      <Box className="max-w-4xl mx-auto px-6">
         
         {/* HEADING */}
-        <div className="text-center mb-20">
-          <p className="text-xs tracking-[0.35em] uppercase text-gray-400 mb-4">
+        <Box className="text-center mb-20">
+          <Box component="p" className="text-xs tracking-[0.35em] uppercase text-gray-400 mb-4">
             LEGAL
-          </p>
+          </Box>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-accent text-primaryColor tracking-tight mb-5">
+          <Box component="h1" className="text-4xl sm:text-5xl md:text-7xl font-accent text-primaryColor tracking-tight mb-5">
             Terms of Use
-          </h1>
+          </Box>
 
-          <p className="text-gray-500">
+          <Box component="p" className="text-gray-500">
             Last updated — August 2026
-          </p>
-        </div>
+          </Box>
+        </Box>
 
         {/* CONTENT */}
-        <div
+        <Box
           className="
             bg-white/70
             backdrop-blur-xl
@@ -36,126 +37,126 @@ const TermsOfUse = () => {
           "
         >
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Acceptance of Terms
-            </h2>
+            </Box>
 
-            <p className="text-gray-600 leading-relaxed">
+            <Box component="p" className="text-gray-600 leading-relaxed">
               By using this website or booking services through
               Makeup by Shreya, you agree to comply with these
               Terms of Use.
-            </p>
-          </div>
+            </Box>
+          </Box>
 
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Booking Policy
-            </h2>
+            </Box>
 
-            <div className="space-y-3 text-gray-600 leading-relaxed">
-              <ul className="space-y-2 pl-5">
-                <li>
+            <Box className="space-y-3 text-gray-600 leading-relaxed">
+              <Box component="ul" className="space-y-2 pl-5">
+                <Box component="li">
                   • Appointments are subject to availability.
-                </li>
+                </Box>
 
-                <li>
+                <Box component="li">
                   • Advance booking is recommended for bridal
                   and festive dates.
-                </li>
+                </Box>
 
-                <li>
+                <Box component="li">
                   • Booking confirmations may require advance payment.
-                </li>
-              </ul>
-            </div>
-          </div>
+                </Box>
+              </Box>
+            </Box>
+          </Box>
 
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Cancellation & Rescheduling
-            </h2>
+            </Box>
 
-            <div className="space-y-3 text-gray-600 leading-relaxed">
-              <ul className="space-y-2 pl-5">
-                <li>
+            <Box className="space-y-3 text-gray-600 leading-relaxed">
+              <Box component="ul" className="space-y-2 pl-5">
+                <Box component="li">
                   • Cancellations should be communicated in advance.
-                </li>
+                </Box>
 
-                <li>
+                <Box component="li">
                   • Last-minute cancellations may result in partial
                   or full booking charges.
-                </li>
+                </Box>
 
-                <li>
+                <Box component="li">
                   • Rescheduling is subject to availability.
-                </li>
-              </ul>
-            </div>
-          </div>
+                </Box>
+              </Box>
+            </Box>
+          </Box>
 
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Travel & Destination Bookings
-            </h2>
+            </Box>
 
-            <p className="text-gray-600 leading-relaxed">
+            <Box component="p" className="text-gray-600 leading-relaxed">
               For destination or outstation bookings, travel,
               accommodation, and related expenses may be applicable
               and are to be discussed prior to confirmation.
-            </p>
-          </div>
+            </Box>
+          </Box>
 
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Intellectual Property
-            </h2>
+            </Box>
 
-            <p className="text-gray-600 leading-relaxed">
+            <Box component="p" className="text-gray-600 leading-relaxed">
               All website content, branding, images, and creative work
               displayed on this website remain the intellectual property
               of Makeup by Shreya unless otherwise stated.
-            </p>
-          </div>
+            </Box>
+          </Box>
 
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Limitation of Liability
-            </h2>
+            </Box>
 
-            <p className="text-gray-600 leading-relaxed">
+            <Box component="p" className="text-gray-600 leading-relaxed">
               Makeup by Shreya shall not be held responsible for
               delays, technical interruptions, or circumstances
               beyond reasonable control affecting appointments
               or website functionality.
-            </p>
-          </div>
+            </Box>
+          </Box>
 
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Contact
-            </h2>
+            </Box>
 
-            <p className="text-gray-600 leading-relaxed">
+            <Box component="p" className="text-gray-600 leading-relaxed">
               For questions regarding these Terms of Use,
               please contact:
-            </p>
+            </Box>
 
-            <div className="mt-4 text-gray-600 space-y-1">
-              <p>Makeup by Shreya</p>
-              <p>Email: makeupbyshreyasingh@gmail.com</p>
-              <p>Phone: +91 7247874192</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+            <Box className="mt-4 text-gray-600 space-y-1">
+              <Box component="p">Makeup by Shreya</Box>
+              <Box component="p">Email: makeupbyshreyasingh@gmail.com</Box>
+              <Box component="p">Phone: +91 7247874192</Box>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
   );
 };
 

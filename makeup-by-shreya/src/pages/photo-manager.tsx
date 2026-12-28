@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ImagePlus, Trash2 } from "lucide-react";
@@ -230,27 +231,27 @@ const PhotoManager = () => {
   const selectedSiteLabel = siteSlots.find((slot) => slot.id === siteSlot)?.label ?? "Website image";
 
   return (
-    <div className="photo-manager">
-      <header className="photo-manager-toolbar">
+    <Box className="photo-manager">
+      <Box component="header" className="photo-manager-toolbar">
         <Link to="/admin-services"><ArrowLeft size={16} /> Back to tools</Link>
         <span>Personal workspace</span>
         <AccountControl disabled={busy} onPendingChange={setBusy} />
-      </header>
-      <main className="photo-manager-wrap">
-        <div className="photo-manager-intro"><p className="photo-manager-eyebrow">Your website</p><h1>Share your <em>work.</em></h1><p>Manage your website and portfolio photos in one place.</p></div>
+      </Box>
+      <Box component="main" className="photo-manager-wrap">
+        <Box className="photo-manager-intro"><p className="photo-manager-eyebrow">Your website</p><h1>Share your <em>work.</em></h1><p>Manage your website and portfolio photos in one place.</p></Box>
         {error && <p className="photo-manager-message is-error" role="alert">{error}</p>}
         {notice && <p className="photo-manager-message is-success" role="status">{notice}</p>}
         {!isSupabaseConfigured ? <p className="photo-manager-note"><strong>Setup required.</strong> Configure Supabase, portfolio storage and the owner account before signing in.</p> :
           !authReady ? <p className="photo-manager-note" role="status">Checking your account…</p> :
-          !userId ? <section className="photo-manager-panel photo-manager-auth"><p className="photo-manager-eyebrow">Private workspace</p><h2>Sign in</h2><p>Use your owner account to manage portfolio photos.</p><form onSubmit={signIn}>
+          !userId ? <Box component="section" className="photo-manager-panel photo-manager-auth"><p className="photo-manager-eyebrow">Private workspace</p><h2>Sign in</h2><p>Use your owner account to manage portfolio photos.</p><form onSubmit={signIn}>
             <label>Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="username" required /></label>
             <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required /></label>
             <button className="photo-manager-primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-          </form></section> : <>
+          </form></Box> : <>
             <p className="photo-manager-note"><strong>Photos you upload are public</strong> and appear on the website. Empty website sections show placeholders until you add photos.</p>
-            <section className="photo-manager-panel photo-manager-site"><p className="photo-manager-eyebrow">Across your website</p><h2>Website images</h2><p>Choose a section to add or replace its photo. Removing a photo leaves a placeholder until you upload another.</p>
-              {siteLoading ? <div className="photo-manager-empty">Loading website images…</div> : siteLoadFailed ? <div className="photo-manager-empty">Website images could not be loaded.<br /><button type="button" onClick={() => { setError(""); setSiteAttempt((value) => value + 1); }}>Try again</button></div> : <div className="photo-manager-site-layout">
-                <div className="photo-manager-site-preview">{selectedSiteImage ? <img key={selectedSiteImage.path} src={selectedSiteImage.url} alt={`Current image for ${selectedSiteLabel}`} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = siteImageFallbacks[siteSlot]; event.currentTarget.alt = `Image unavailable for ${selectedSiteLabel}`; }} /> : <div className="photo-manager-site-placeholder">No photo added yet</div>}<p>{selectedSiteLabel} · {selectedSiteImage ? "Uploaded photo" : "Empty"}</p></div>
+            <Box component="section" className="photo-manager-panel photo-manager-site"><p className="photo-manager-eyebrow">Across your website</p><h2>Website images</h2><p>Choose a section to add or replace its photo. Removing a photo leaves a placeholder until you upload another.</p>
+              {siteLoading ? <Box className="photo-manager-empty">Loading website images…</Box> : siteLoadFailed ? <Box className="photo-manager-empty">Website images could not be loaded.<br /><button type="button" onClick={() => { setError(""); setSiteAttempt((value) => value + 1); }}>Try again</button></Box> : <Box className="photo-manager-site-layout">
+                <Box className="photo-manager-site-preview">{selectedSiteImage ? <img key={selectedSiteImage.path} src={selectedSiteImage.url} alt={`Current image for ${selectedSiteLabel}`} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = siteImageFallbacks[siteSlot]; event.currentTarget.alt = `Image unavailable for ${selectedSiteLabel}`; }} /> : <Box className="photo-manager-site-placeholder">No photo added yet</Box>}<p>{selectedSiteLabel} · {selectedSiteImage ? "Uploaded photo" : "Empty"}</p></Box>
                 <form onSubmit={replaceSite}>
                   <label>Website section<select value={siteSlot} onChange={(event) => setSiteSlot(event.target.value as SiteImageSlot)}>{siteSlots.map((slot) => <option value={slot.id} key={slot.id}>{slot.label}</option>)}</select></label>
                   <label>New photo<input ref={siteFileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setSiteFile(event.target.files?.[0] ?? null)} required /></label>
@@ -258,23 +259,23 @@ const PhotoManager = () => {
                   <button className="photo-manager-primary" disabled={busy || !siteFile}><ImagePlus size={16} /> {busy ? "Working…" : selectedSiteImage ? "Replace image" : "Add image"}</button>
                   {selectedSiteImage && <button type="button" className="photo-manager-secondary" onClick={resetSite} disabled={busy}>Remove image</button>}
                 </form>
-              </div>}
-            </section>
-            <div className="photo-manager-layout">
-              <section className="photo-manager-panel"><p className="photo-manager-eyebrow">Add to your gallery</p><h2>Upload a photo</h2><form onSubmit={upload}>
+              </Box>}
+            </Box>
+            <Box className="photo-manager-layout">
+              <Box component="section" className="photo-manager-panel"><p className="photo-manager-eyebrow">Add to your gallery</p><h2>Upload a photo</h2><form onSubmit={upload}>
                 <label>Photo<input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setFile(event.target.files?.[0] ?? null)} required /></label>
                 <p className="photo-manager-hint">JPEG, PNG or WebP, up to 10 MB. Convert HEIC photos to a supported format before uploading.</p>
                 <label>Category<select value={category} onChange={(event) => setCategory(event.target.value as PortfolioCategory)}><option value="Bridal">Bridal</option><option value="Pre-Bridal">Pre-Bridal</option></select></label>
                 <button className="photo-manager-primary" disabled={busy || loading || loadFailed || !file}><ImagePlus size={16} /> {busy ? "Working…" : "Upload photo"}</button>
-              </form></section>
-              <section aria-label="Uploaded portfolio photos"><div className="photo-manager-section-head"><div><p className="photo-manager-eyebrow">Your gallery</p><h2>Uploaded photos</h2></div>{!loading && !loadFailed && <span>{photos.length} {photos.length === 1 ? "photo" : "photos"}</span>}</div>
+              </form></Box>
+              <Box component="section" aria-label="Uploaded portfolio photos"><Box className="photo-manager-section-head"><Box><p className="photo-manager-eyebrow">Your gallery</p><h2>Uploaded photos</h2></Box>{!loading && !loadFailed && <span>{photos.length} {photos.length === 1 ? "photo" : "photos"}</span>}</Box>
                 {!loading && !loadFailed && photos.length > 0 && <p className="photo-manager-order-help" role="status">{savingOrder ? "Saving photo order…" : "Choose a position for any photo to change its order on the portfolio. New uploads appear first."}</p>}
-                {loading ? <div className="photo-manager-empty">Loading photos…</div> : loadFailed ? <div className="photo-manager-empty">Photos could not be loaded.<br /><button type="button" onClick={() => setAttempt((value) => value + 1)}>Try again</button></div> : photos.length ? <div className="photo-manager-grid">{photos.map((photo, index) => <article className="photo-manager-card" key={photo.path}><img src={photo.url} alt={`${photo.category} portfolio`} loading="lazy" /><div className="photo-manager-card-details"><span>{photo.category}</span><button type="button" onClick={() => remove(photo)} disabled={busy} aria-label={`Delete ${photo.category} photo at position ${index + 1}`}><Trash2 size={15} /> Delete</button></div><div className="photo-manager-card-order"><label htmlFor={`photo-position-${index}`}>Position</label><select id={`photo-position-${index}`} aria-label={`Position for ${photo.category} photo, currently ${index + 1} of ${photos.length}`} value={index} disabled={busy} onChange={(event) => void movePhoto(index, Number(event.target.value))}>{photos.map((item, position) => <option value={position} key={item.path}>{position + 1}</option>)}</select></div></article>)}</div> : <div className="photo-manager-empty">Your uploaded photos will appear here.</div>}
-              </section>
-            </div>
+                {loading ? <Box className="photo-manager-empty">Loading photos…</Box> : loadFailed ? <Box className="photo-manager-empty">Photos could not be loaded.<br /><button type="button" onClick={() => setAttempt((value) => value + 1)}>Try again</button></Box> : photos.length ? <Box className="photo-manager-grid">{photos.map((photo, index) => <Box component="article" className="photo-manager-card" key={photo.path}><img src={photo.url} alt={`${photo.category} portfolio`} loading="lazy" /><Box className="photo-manager-card-details"><span>{photo.category}</span><button type="button" onClick={() => remove(photo)} disabled={busy} aria-label={`Delete ${photo.category} photo at position ${index + 1}`}><Trash2 size={15} /> Delete</button></Box><Box className="photo-manager-card-order"><label htmlFor={`photo-position-${index}`}>Position</label><select id={`photo-position-${index}`} aria-label={`Position for ${photo.category} photo, currently ${index + 1} of ${photos.length}`} value={index} disabled={busy} onChange={(event) => void movePhoto(index, Number(event.target.value))}>{photos.map((item, position) => <option value={position} key={item.path}>{position + 1}</option>)}</select></Box></Box>)}</Box> : <Box className="photo-manager-empty">Your uploaded photos will appear here.</Box>}
+              </Box>
+            </Box>
           </>}
-      </main>
-    </div>
+      </Box>
+    </Box>
   );
 };
 

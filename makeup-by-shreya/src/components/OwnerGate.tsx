@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
@@ -100,9 +101,9 @@ export default function OwnerGate({ children }: { children: ReactNode }) {
 
   if (context) return <OwnerAuthContext.Provider value={context}>{children}</OwnerAuthContext.Provider>;
 
-  return <div className="owner-gate">
-    <header className="owner-gate-header"><Link to="/" aria-label="Makeup by Shreya home"><img src={logo} alt="Makeup by Shreya" /></Link><Link to="/" className="owner-gate-back"><ArrowLeft size={15} /> Back to website</Link></header>
-    <main className="owner-gate-main"><section className="owner-gate-card" aria-labelledby="owner-gate-title">
+  return <Box className="owner-gate">
+    <Box component="header" className="owner-gate-header"><Link to="/" aria-label="Makeup by Shreya home"><img src={logo} alt="Makeup by Shreya" /></Link><Link to="/" className="owner-gate-back"><ArrowLeft size={15} /> Back to website</Link></Box>
+    <Box component="main" className="owner-gate-main"><Box component="section" className="owner-gate-card" aria-labelledby="owner-gate-title">
       <span className="owner-gate-icon"><LockKeyhole size={22} strokeWidth={1.5} /></span>
       <p className="owner-gate-eyebrow">MAKEUP BY SHREYA</p>
       <h1 id="owner-gate-title">Your workspace</h1>
@@ -126,6 +127,6 @@ export default function OwnerGate({ children }: { children: ReactNode }) {
         <button className="owner-gate-action" type="button" onClick={() => setAttempt((value) => value + 1)}>Try again</button>
         <button className="owner-gate-secondary" type="button" onClick={switchAccount} disabled={busy}>Sign in with another account</button>
       </> : null}
-    </section></main>
-  </div>;
+    </Box></Box>
+  </Box>;
 }

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import Box from "@mui/material/Box";
 import { Outlet, Route, Routes, useLocation } from "react-router-dom";
 
 import AboutMe from "./pages/about-me";
@@ -50,12 +51,12 @@ const App = () => {
 
   return (
     <>
-    <div className={isInvoiceStudio ? "flex flex-col min-h-screen" : "luxury-site flex flex-col min-h-screen"}>
+    <Box className={isInvoiceStudio ? "flex flex-col min-h-screen" : "luxury-site flex flex-col min-h-screen"}>
       <ScrollToTop />
 
       {!isInvoiceStudio && <Navbar />}
 
-      <main className="flex-grow">
+      <Box component="main" className="flex-grow">
         <Suspense fallback={<Loader />}><Routes>
           <Route path="/" element={<Home />} />
           <Route path="/portfolio" element={<Portfolio />} />
@@ -76,10 +77,10 @@ const App = () => {
             <Route path="/photo-manager" element={<PhotoManager />} />
           </Route>
         </Routes></Suspense>
-      </main>
+      </Box>
 
       {!isInvoiceStudio && <Footer />}
-    </div>
+    </Box>
     {loading !== "hidden" && <Loader exiting={loading === "exiting"} />}
     </>
   );

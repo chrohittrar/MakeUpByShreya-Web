@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -89,33 +90,33 @@ const Admin = () => {
   };
 
   return (
-    <div className="workspace-dashboard">
-      <header className="workspace-topbar">
-        <div className="workspace-topbar-inner">
+    <Box className="workspace-dashboard">
+      <Box component="header" className="workspace-topbar">
+        <Box className="workspace-topbar-inner">
           <Link to="/" className="workspace-brand"><img src={logo} alt="Makeup by Shreya" /></Link>
-          <div className="workspace-topbar-actions"><Link to="/" className="workspace-back">Back to website <ArrowRight size={14} aria-hidden="true" /></Link><AccountControl /></div>
-        </div>
-      </header>
-      <div className="workspace-main">
-        <div className="workspace-intro">
-          <div>
+          <Box className="workspace-topbar-actions"><Link to="/" className="workspace-back">Back to website <ArrowRight size={14} aria-hidden="true" /></Link><AccountControl /></Box>
+        </Box>
+      </Box>
+      <Box className="workspace-main">
+        <Box className="workspace-intro">
+          <Box>
             <p className="workspace-eyebrow">Your business, in one place</p>
             <h1>Welcome to your <em>workspace</em></h1>
             <p>Choose what you would like to work on today.</p>
-          </div>
+          </Box>
           <span className="workspace-intro-icon" aria-hidden="true"><LayoutGrid size={28} /></span>
-        </div>
+        </Box>
 
-        <nav aria-label="Business tools" className="workspace-sections">
+        <Box component="nav" aria-label="Business tools" className="workspace-sections">
           {["Documents", "Manage"].map((group) => (
-            <section key={group} className="workspace-group" aria-labelledby={`workspace-${group.toLowerCase()}`}>
-              <div className="workspace-group-heading">
-                <div>
+            <Box component="section" key={group} className="workspace-group" aria-labelledby={`workspace-${group.toLowerCase()}`}>
+              <Box className="workspace-group-heading">
+                <Box>
                   <p className="workspace-eyebrow">{group === "Documents" ? "For your clients" : "For your business"}</p>
                   <h2 id={`workspace-${group.toLowerCase()}`}>{group === "Documents" ? "Create a document" : "Manage your business"}</h2>
-                </div>
-              </div>
-              <div className="workspace-tools">
+                </Box>
+              </Box>
+              <Box className="workspace-tools">
                 {tools.filter((tool) => tool.group === group).map(({ to, title, description, action, icon: Icon }) => (
                   <Link className="workspace-tool" to={to} key={to}>
                     <span className="workspace-tool-icon"><Icon size={21} aria-hidden="true" /></span>
@@ -124,30 +125,30 @@ const Admin = () => {
                     <span className="workspace-tool-action">{action}<ArrowRight size={16} aria-hidden="true" /></span>
                   </Link>
                 ))}
-              </div>
-            </section>
+              </Box>
+            </Box>
           ))}
-        </nav>
+        </Box>
 
-        <section className="workspace-local" aria-labelledby="workspace-local-title">
-          <div className="workspace-local-heading">
-            <div>
+        <Box component="section" className="workspace-local" aria-labelledby="workspace-local-title">
+          <Box className="workspace-local-heading">
+            <Box>
               <p className="workspace-eyebrow">On this browser</p>
               <h2 id="workspace-local-title">Availability & enquiries</h2>
               <p>These existing tools save information only on this browser and device.</p>
-            </div>
-          </div>
-          <div className="workspace-local-grid">
-            <article className="workspace-local-card">
+            </Box>
+          </Box>
+          <Box className="workspace-local-grid">
+            <Box component="article" className="workspace-local-card">
               <CalendarDays size={20} aria-hidden="true" />
               <h3>Block a date</h3>
               <p>Mark dates as unavailable on this device.</p>
               <form className="workspace-date-form" onSubmit={add}>
                 <label htmlFor="workspace-blocked-date">Select a date</label>
-                <div>
+                <Box>
                   <input id="workspace-blocked-date" type="date" value={date} onChange={(event) => setDate(event.target.value)} required />
                   <button type="submit">Block date</button>
-                </div>
+                </Box>
               </form>
               {dates.length === 0 ? <p className="workspace-empty">No dates blocked on this device.</p> : (
                 <ul className="workspace-blocked-list">
@@ -159,8 +160,8 @@ const Admin = () => {
                   ))}
                 </ul>
               )}
-            </article>
-            <article className="workspace-local-card">
+            </Box>
+            <Box component="article" className="workspace-local-card">
               <ClipboardCheck size={20} aria-hidden="true" />
               <h3>Latest enquiry</h3>
               {booking ? (
@@ -172,11 +173,11 @@ const Admin = () => {
               ) : (
                 <p>There are no enquiries saved on this browser yet.</p>
               )}
-            </article>
-          </div>
-        </section>
-      </div>
-    </div>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
   );
 };
 export default Admin;

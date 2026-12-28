@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { useState } from "react";
 import { LogOut, UserRound } from "lucide-react";
 import { useOwnerAuth } from "./owner-auth";
@@ -23,14 +24,14 @@ export default function AccountControl({ disabled = false, onPendingChange }: { 
     }
   };
 
-  return <div className="owner-account-wrap">
-    <div className="owner-account">
+  return <Box className="owner-account-wrap">
+    <Box className="owner-account">
       <UserRound size={15} aria-hidden="true" />
       <span className="owner-account-email" title={user.email ?? "Owner account"}>{user.email ?? "Owner account"}</span>
       <button className="owner-account-button" type="button" onClick={() => void handleSignOut()} disabled={disabled || signingOut}>
         <LogOut size={14} aria-hidden="true" /> {signingOut ? "Signing out…" : "Sign out"}
       </button>
-    </div>
+    </Box>
     {error && <p className="owner-account-error" role="alert">{error}</p>}
-  </div>;
+  </Box>;
 }

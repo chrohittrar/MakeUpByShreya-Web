@@ -1,14 +1,15 @@
+import Box from "@mui/material/Box";
 const RateList = () => {
   const pdfUrl = `${import.meta.env.BASE_URL}MakeUp-By-Shreya-Packages.pdf`;
 
   return (
-    <section
+    <Box component="section"
       className="home-section home-rate-section bg-[#FBF6F2] px-5 text-primaryColor md:px-8"
       aria-labelledby="rate-list-title"
     >
-      <div className="mx-auto max-w-7xl border-y border-primaryColor/20 py-10 md:py-14">
-        <div className="grid gap-6 md:grid-cols-[1fr_0.85fr] md:items-center md:gap-10 lg:gap-24">
-          <div>
+      <Box className="mx-auto max-w-7xl border-y border-primaryColor/20 py-10 md:py-14">
+        <Box className="grid gap-6 md:grid-cols-[1fr_0.85fr] md:items-center md:gap-10 lg:gap-24">
+          <Box>
             <p className="text-[10px] uppercase tracking-[0.35em] text-primaryColor/55 sm:text-[11px]">
               Services &amp; Investment
             </p>
@@ -19,27 +20,27 @@ const RateList = () => {
               Explore bridal, pre-bridal and occasion makeup packages, with
               complete pricing and service details in one guide.
             </p>
-          </div>
+          </Box>
 
-          <div className="bg-[#F1E5DE] p-5 sm:p-7 md:p-8">
-            <div className="flex items-start justify-between gap-4 border-b border-primaryColor/20 pb-4">
-              <div>
+          <Box className="bg-[#F1E5DE] p-5 sm:p-7 md:p-8">
+            <Box className="flex items-start justify-between gap-4 border-b border-primaryColor/20 pb-4">
+              <Box>
                 <p className="text-[10px] uppercase tracking-[0.3em] text-primaryColor/55">
                   The complete guide
                 </p>
                 <h3 className="mt-3 font-accent text-2xl sm:text-3xl">
                   Rate List &amp; Packages
                 </h3>
-              </div>
+              </Box>
               <span className="border border-primaryColor/25 px-3 py-2 text-[10px] tracking-[0.18em] text-primaryColor/70">
                 PDF
               </span>
-            </div>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 py-4 text-[10px] uppercase tracking-[0.18em] text-primaryColor/65 sm:text-[11px]">
+            </Box>
+            <Box className="flex flex-wrap gap-x-5 gap-y-2 py-4 text-[10px] uppercase tracking-[0.18em] text-primaryColor/65 sm:text-[11px]">
               <span>Bridal</span>
               <span>Pre-bridal</span>
               <span>Occasion</span>
-            </div>
+            </Box>
             <a
               href={pdfUrl}
               target="_blank"
@@ -48,10 +49,10 @@ const RateList = () => {
             >
               View &amp; Download
             </a>
-          </div>
-        </div>
-      </div>
-    </section>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
   );
 };
 

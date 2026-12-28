@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { useRef, useState } from "react";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
@@ -100,33 +101,33 @@ const BookingConfirmation = () => {
 
   const downloadButton = <button className="quotation-download" onClick={downloadPdf} disabled={downloading}>{downloading ? <LoaderCircle className="quotation-spinner" size={18} /> : <Download size={18} />}{downloading ? "Preparing PDF..." : "Download PDF"}</button>;
 
-  return <main className="quotation-workspace booking-confirmation-workspace">
-    <header className="quotation-toolbar"><div><div className="quotation-back-links"><Link to="/admin-services"><ArrowLeft size={15} /> Back to tools</Link><AccountControl disabled={downloading} /></div><h1>Booking confirmation</h1><p>Create a personalised confirmation for your client.</p></div>{downloadButton}</header>
+  return <Box component="main" className="quotation-workspace booking-confirmation-workspace">
+    <Box component="header" className="quotation-toolbar"><Box><Box className="quotation-back-links"><Link to="/admin-services"><ArrowLeft size={15} /> Back to tools</Link><AccountControl disabled={downloading} /></Box><h1>Booking confirmation</h1><p>Create a personalised confirmation for your client.</p></Box>{downloadButton}</Box>
     {downloadError && <p className="quotation-error" role="alert">Could not create the PDF. Please try again.</p>}
-    <div className="quotation-layout"><section className="quotation-form" aria-label="Booking confirmation details">
-      <div className="quote-form-section"><div className="quote-section-heading"><span>01</span><div><h2>Client &amp; booking</h2><p>Enter the details for the confirmation</p></div></div><div className="booking-form-fields">
+    <Box className="quotation-layout"><Box component="section" className="quotation-form" aria-label="Booking confirmation details">
+      <Box className="quote-form-section"><Box className="quote-section-heading"><span>01</span><Box><h2>Client &amp; booking</h2><p>Enter the details for the confirmation</p></Box></Box><Box className="booking-form-fields">
         <label>Client name<input value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Pragati" maxLength={100} /></label>
         <label>Booking date<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>
         <label>Service<input value={service} onChange={(event) => setService(event.target.value)} placeholder="e.g. Engagement Makeup" maxLength={160} /></label>
         <label>Time slot<input value={time} onChange={(event) => setTime(event.target.value)} placeholder="e.g. 12:30 - 4:00" maxLength={100} /></label>
         <label>Venue<input value={venue} onChange={(event) => setVenue(event.target.value)} placeholder="e.g. Vrindavan" maxLength={160} /></label>
-      </div></div>
-      <div className="quote-form-section"><div className="quote-section-heading"><span>02</span><div><h2>Payment overview</h2><p>The balance is calculated automatically</p></div></div><div className="booking-form-fields">
+      </Box></Box>
+      <Box className="quote-form-section"><Box className="quote-section-heading"><span>02</span><Box><h2>Payment overview</h2><p>The balance is calculated automatically</p></Box></Box><Box className="booking-form-fields">
         <label>Total professional charges (₹)<input type="number" min="0" step="0.01" value={professional} onChange={(event) => setProfessional(event.target.value)} placeholder="0" /></label>
         <label>Travel charges (₹)<input type="number" min="0" step="0.01" value={travel} onChange={(event) => setTravel(event.target.value)} placeholder="0" /></label>
         <label>Advance amount received (₹)<input type="number" min="0" step="0.01" value={advance} onChange={(event) => setAdvance(event.target.value)} placeholder="0" /></label>
         {hasAmounts && <p className="booking-form-balance">Balance due: <strong>{money(balance)}</strong></p>}
-      </div></div>
-    </section><section className="quotation-preview-column" aria-label="Booking confirmation preview"><div className="booking-mobile-download">{downloadButton}</div><div className="quotation-preview-label"><span>Live preview</span><span>A4 · PDF ready</span></div><div className="quotation-preview-shell"><div className="booking-confirmation-sheet" ref={previewRef}>
-      <div className="booking-confirmation-content">
-        <div className="booking-confirmation-head"><div className="booking-confirmation-brand"><img src={confirmationLogo} alt="Makeup by Shreya — Booking Confirmation" /></div><img className="booking-confirmation-seal" src={waxStamp} alt="" /></div>
-        <div className="booking-confirmation-greeting"><h2>Hello {name.trim() || "Gorgeous"}</h2><p>YOUR BOOKING HAS BEEN SUCCESSFULLY <strong>CONFIRMED.</strong></p></div>
-        <div className="booking-confirmation-details">{dateDisplay && dateParts && <div className="booking-confirmation-date"><strong>{dateParts[2]}<sup>{ordinal(dateParts[2])}</sup> {dateDisplay.toLocaleString("en-IN", { month: "long" }).toUpperCase()}</strong> {dateParts[0]}</div>}<div className="booking-confirmation-flourish">it is</div>{service.trim() && <p><strong>SERVICE</strong> {service}</p>}{time.trim() && <p><strong>TIME SLOT</strong> {time}</p>}{venue.trim() && <p><strong>VENUE</strong> {venue}</p>}</div>
-        <div className="booking-confirmation-payment"><div className="booking-payment-heading"><strong>PAYMENT OVERVIEW</strong><strong>TOTAL</strong></div><div className="booking-payment-row"><span>Total Professional Charges</span><span>{professional !== "" ? money(numberValue(professional)) : ""}</span></div><div className="booking-payment-row"><span>Travel charges</span><span>{travel !== "" ? money(numberValue(travel)) : ""}</span></div><div className="booking-payment-row"><span>Advance Amount Received</span><span>{advance !== "" ? money(numberValue(advance)) : ""}</span></div><div className="booking-payment-row booking-payment-balance"><span>Balance Due Amount</span><strong>{hasAmounts ? money(balance) : ""}</strong></div></div>
-        <div className="booking-confirmation-bottom"><div className="booking-confirmation-terms"><h3>TERMS &amp; PREPARATION DETAILS</h3><ul>{terms.map((term) => <li key={term}>{term}</li>)}</ul></div><p className="booking-confirmation-closing">LOOKING FORWARD TO GLAMMING YOU UP FOR YOUR SPECIAL OCCASION!</p></div>
-      </div><div className="quotation-footer booking-confirmation-footer"><span><Globe size={14} /> makeupbyshreya.com</span><span><FaInstagram size={14} /> withh_shreya</span><span><FaYoutube size={16} /> makeupshreya</span></div>
-    </div></div></section></div>
-  </main>;
+      </Box></Box>
+    </Box><Box component="section" className="quotation-preview-column" aria-label="Booking confirmation preview"><Box className="booking-mobile-download">{downloadButton}</Box><Box className="quotation-preview-label"><span>Live preview</span><span>A4 · PDF ready</span></Box><Box className="quotation-preview-shell"><Box className="booking-confirmation-sheet" ref={previewRef}>
+      <Box className="booking-confirmation-content">
+        <Box className="booking-confirmation-head"><Box className="booking-confirmation-brand"><img src={confirmationLogo} alt="Makeup by Shreya — Booking Confirmation" /></Box><img className="booking-confirmation-seal" src={waxStamp} alt="" /></Box>
+        <Box className="booking-confirmation-greeting"><h2>Hello {name.trim() || "Gorgeous"}</h2><p>YOUR BOOKING HAS BEEN SUCCESSFULLY <strong>CONFIRMED.</strong></p></Box>
+        <Box className="booking-confirmation-details">{dateDisplay && dateParts && <Box className="booking-confirmation-date"><strong>{dateParts[2]}<sup>{ordinal(dateParts[2])}</sup> {dateDisplay.toLocaleString("en-IN", { month: "long" }).toUpperCase()}</strong> {dateParts[0]}</Box>}<Box className="booking-confirmation-flourish">it is</Box>{service.trim() && <p><strong>SERVICE</strong> {service}</p>}{time.trim() && <p><strong>TIME SLOT</strong> {time}</p>}{venue.trim() && <p><strong>VENUE</strong> {venue}</p>}</Box>
+        <Box className="booking-confirmation-payment"><Box className="booking-payment-heading"><strong>PAYMENT OVERVIEW</strong><strong>TOTAL</strong></Box><Box className="booking-payment-row"><span>Total Professional Charges</span><span>{professional !== "" ? money(numberValue(professional)) : ""}</span></Box><Box className="booking-payment-row"><span>Travel charges</span><span>{travel !== "" ? money(numberValue(travel)) : ""}</span></Box><Box className="booking-payment-row"><span>Advance Amount Received</span><span>{advance !== "" ? money(numberValue(advance)) : ""}</span></Box><Box className="booking-payment-row booking-payment-balance"><span>Balance Due Amount</span><strong>{hasAmounts ? money(balance) : ""}</strong></Box></Box>
+        <Box className="booking-confirmation-bottom"><Box className="booking-confirmation-terms"><h3>TERMS &amp; PREPARATION DETAILS</h3><ul>{terms.map((term) => <li key={term}>{term}</li>)}</ul></Box><p className="booking-confirmation-closing">LOOKING FORWARD TO GLAMMING YOU UP FOR YOUR SPECIAL OCCASION!</p></Box>
+      </Box><Box className="quotation-footer booking-confirmation-footer"><span><Globe size={14} /> makeupbyshreya.com</span><span><FaInstagram size={14} /> withh_shreya</span><span><FaYoutube size={16} /> makeupshreya</span></Box>
+    </Box></Box></Box></Box>
+  </Box>;
 };
 
 export default BookingConfirmation;

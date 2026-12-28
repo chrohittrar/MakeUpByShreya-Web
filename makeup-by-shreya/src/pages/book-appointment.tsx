@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { useMemo, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { ArrowRight, CalendarCheck, Check, MessageCircle } from "lucide-react";
@@ -103,30 +104,30 @@ const BookAppointment = () => {
     : "#";
 
   return (
-    <section className="booking-studio">
-      <div className="booking-intro">
-        <p className="eyebrow">Book your appointment</p>
-        <h1>
+    <Box component="section" className="booking-studio">
+      <Box className="booking-intro">
+        <Box component="p" className="eyebrow">Book your appointment</Box>
+        <Box component="h1">
           Plan your <em>beauty experience</em>
-        </h1>
-      </div>
+        </Box>
+      </Box>
       {!complete ? (
         <form
           className="booking-panel reserve-panel"
           onSubmit={submit}
           noValidate
         >
-          <div className="reserve-layout">
-            <div className="details-form">
-              <div className="panel-heading">
+          <Box className="reserve-layout">
+            <Box className="details-form">
+              <Box className="panel-heading">
                 <CalendarCheck />
-                <p className="eyebrow">Your booking request</p>
-                <h2>Let’s get started.</h2>
-                <p>
+                <Box component="p" className="eyebrow">Your booking request</Box>
+                <Box component="h2">Let’s get started.</Box>
+                <Box component="p">
                   Choose your makeup type and tell us a little about your plans.
-                </p>
-              </div>
-              <div className="field-grid">
+                </Box>
+              </Box>
+              <Box className="field-grid">
                 <label>
                   Type of makeup
                   <select
@@ -140,7 +141,7 @@ const BookAppointment = () => {
                       <option key={type}>{type}</option>
                     ))}
                   </select>
-                  {errors.makeupType && <small>{errors.makeupType}</small>}
+                  {errors.makeupType && <Box component="small">{errors.makeupType}</Box>}
                 </label>
                 <label>
                   Full name
@@ -150,7 +151,7 @@ const BookAppointment = () => {
                     placeholder="Your name"
                     autoComplete="name"
                   />
-                  {errors.name && <small>{errors.name}</small>}
+                  {errors.name && <Box component="small">{errors.name}</Box>}
                 </label>
                 <label>
                   Email
@@ -161,12 +162,12 @@ const BookAppointment = () => {
                     placeholder="you@example.com"
                     autoComplete="email"
                   />
-                  {errors.email && <small>{errors.email}</small>}
+                  {errors.email && <Box component="small">{errors.email}</Box>}
                 </label>
                 <label>
                   Mobile number
-                  <div className="phone-field">
-                    <span>+91</span>
+                  <Box className="phone-field">
+                    <Box component="span">+91</Box>
                     <input
                       type="tel"
                       inputMode="numeric"
@@ -175,8 +176,8 @@ const BookAppointment = () => {
                       onChange={(event) => update("phone", event.target.value)}
                       autoComplete="tel-national"
                     />
-                  </div>
-                  {errors.phone && <small>{errors.phone}</small>}
+                  </Box>
+                  {errors.phone && <Box component="small">{errors.phone}</Box>}
                 </label>
                 <label>
                   Preferred date
@@ -186,7 +187,7 @@ const BookAppointment = () => {
                     value={form.date}
                     onChange={(event) => update("date", event.target.value)}
                   />
-                  {errors.date && <small>{errors.date}</small>}
+                  {errors.date && <Box component="small">{errors.date}</Box>}
                 </label>
                 <label>
                   Preferred time
@@ -201,7 +202,7 @@ const BookAppointment = () => {
                       ),
                     )}
                   </select>
-                  {errors.time && <small>{errors.time}</small>}
+                  {errors.time && <Box component="small">{errors.time}</Box>}
                 </label>
                 <label>
                   Event city
@@ -219,7 +220,7 @@ const BookAppointment = () => {
                     placeholder="Venue name, if known"
                   />
                 </label>
-              </div>
+              </Box>
               <label className="notes-label">
                 Anything we should know?
                 <textarea
@@ -229,41 +230,41 @@ const BookAppointment = () => {
                   placeholder="Your occasion, skin sensitivities, timings, or the look you love..."
                 />
               </label>
-            </div>
-            <aside className="booking-summary">
-              <p className="eyebrow">Your appointment</p>
-              <h3>{form.makeupType || "Made for you"}</h3>
-              <p>Every look begins with a conversation.</p>
+            </Box>
+            <Box component="aside" className="booking-summary">
+              <Box component="p" className="eyebrow">Your appointment</Box>
+              <Box component="h3">{form.makeupType || "Made for you"}</Box>
+              <Box component="p">Every look begins with a conversation.</Box>
               <hr />
-              <small>
+              <Box component="small">
                 Send your request and Shreya will personally confirm
                 availability and discuss the details with you.
-              </small>
+              </Box>
               <button disabled={submitting}>
                 {submitting ? "Sending your request…" : "Send booking request"}
                 <ArrowRight />
               </button>
-            </aside>
-          </div>
+            </Box>
+          </Box>
         </form>
       ) : (
-        <div className="booking-panel success-panel">
-          <span className="success-icon">
+        <Box className="booking-panel success-panel">
+          <Box component="span" className="success-icon">
             <Check />
-          </span>
-          <p className="eyebrow">Request saved · {complete.reference}</p>
-          <h2>Your beauty date is in motion.</h2>
-          <p>
+          </Box>
+          <Box component="p" className="eyebrow">Request saved · {complete.reference}</Box>
+          <Box component="h2">Your beauty date is in motion.</Box>
+          <Box component="p">
             Your request is saved on this device. Shreya will personally confirm
             availability and the details with you.
-          </p>
+          </Box>
           {emailWarning && (
-            <p className="integration-note">
+            <Box component="p" className="integration-note">
               The email service did not respond. Please send the WhatsApp
               summary so Shreya receives your request.
-            </p>
+            </Box>
           )}
-          <div>
+          <Box>
             <a className="primary-action" href="/my-booking">
               Open my booking <ArrowRight />
             </a>
@@ -275,21 +276,21 @@ const BookAppointment = () => {
             >
               <MessageCircle /> Send WhatsApp summary
             </a>
-          </div>
-        </div>
+          </Box>
+        </Box>
       )}
-      <div className="booking-trust">
-        <span>
+      <Box className="booking-trust">
+        <Box component="span">
           <Check /> Personal consultation
-        </span>
-        <span>
+        </Box>
+        <Box component="span">
           <Check /> Availability confirmed personally
-        </span>
-        <span>
+        </Box>
+        <Box component="span">
           <Check /> Booking saved on this device
-        </span>
-      </div>
-    </section>
+        </Box>
+      </Box>
+    </Box>
   );
 };
 export default BookAppointment;

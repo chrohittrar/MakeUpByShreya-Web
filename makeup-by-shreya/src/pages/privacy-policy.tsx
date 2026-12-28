@@ -1,27 +1,28 @@
+import Box from "@mui/material/Box";
 // src/pages/privacy-policy.tsx
 
 const PrivacyPolicy = () => {
   return (
-    <section className="bg-[#FBF6F2] py-28 md:py-36">
-      <div className="max-w-4xl mx-auto px-6">
+    <Box component="section" className="bg-[#FBF6F2] py-28 md:py-36">
+      <Box className="max-w-4xl mx-auto px-6">
         
         {/* HEADING */}
-        <div className="text-center mb-20">
-          <p className="text-xs tracking-[0.35em] uppercase text-gray-400 mb-4">
+        <Box className="text-center mb-20">
+          <Box component="p" className="text-xs tracking-[0.35em] uppercase text-gray-400 mb-4">
             LEGAL
-          </p>
+          </Box>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-accent text-primaryColor tracking-tight mb-5">
+          <Box component="h1" className="text-4xl sm:text-5xl md:text-7xl font-accent text-primaryColor tracking-tight mb-5">
             Privacy Policy
-          </h1>
+          </Box>
 
-          <p className="text-gray-500">
+          <Box component="p" className="text-gray-500">
             Last updated — August 2026
-          </p>
-        </div>
+          </Box>
+        </Box>
 
         {/* CONTENT */}
-        <div
+        <Box
           className="
             bg-white/70
             backdrop-blur-xl
@@ -36,108 +37,108 @@ const PrivacyPolicy = () => {
           "
         >
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Introduction
-            </h2>
+            </Box>
 
-            <p className="text-gray-600 leading-relaxed">
+            <Box component="p" className="text-gray-600 leading-relaxed">
               Makeup by Shreya respects your privacy and is committed
               to protecting your personal information. This policy
               explains how your information is collected, used,
               and stored when you interact with this website.
-            </p>
-          </div>
+            </Box>
+          </Box>
 
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Information Collected
-            </h2>
+            </Box>
 
-            <div className="space-y-3 text-gray-600 leading-relaxed">
-              <p>
+            <Box className="space-y-3 text-gray-600 leading-relaxed">
+              <Box component="p">
                 The following information may be collected through
                 booking or contact forms:
-              </p>
+              </Box>
 
-              <ul className="space-y-2 pl-5">
-                <li>• Full name</li>
-                <li>• Email address</li>
-                <li>• Phone number</li>
-                <li>• Appointment preferences</li>
-                <li>• Messages or inquiries</li>
-              </ul>
-            </div>
-          </div>
+              <Box component="ul" className="space-y-2 pl-5">
+                <Box component="li">• Full name</Box>
+                <Box component="li">• Email address</Box>
+                <Box component="li">• Phone number</Box>
+                <Box component="li">• Appointment preferences</Box>
+                <Box component="li">• Messages or inquiries</Box>
+              </Box>
+            </Box>
+          </Box>
 
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               How Your Information Is Used
-            </h2>
+            </Box>
 
-            <div className="space-y-3 text-gray-600 leading-relaxed">
-              <p>Your information may be used to:</p>
+            <Box className="space-y-3 text-gray-600 leading-relaxed">
+              <Box component="p">Your information may be used to:</Box>
 
-              <ul className="space-y-2 pl-5">
-                <li>• Respond to inquiries</li>
-                <li>• Confirm appointments</li>
-                <li>• Send booking updates</li>
-                <li>• Improve user experience</li>
-                <li>• Provide customer support</li>
-              </ul>
-            </div>
-          </div>
+              <Box component="ul" className="space-y-2 pl-5">
+                <Box component="li">• Respond to inquiries</Box>
+                <Box component="li">• Confirm appointments</Box>
+                <Box component="li">• Send booking updates</Box>
+                <Box component="li">• Improve user experience</Box>
+                <Box component="li">• Provide customer support</Box>
+              </Box>
+            </Box>
+          </Box>
 
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Third-Party Services
-            </h2>
+            </Box>
 
-            <p className="text-gray-600 leading-relaxed">
+            <Box component="p" className="text-gray-600 leading-relaxed">
               This website may use trusted third-party services such as
               EmailJS for appointment communication and message delivery.
               These services may process limited information required
               to complete booking-related functionality.
-            </p>
-          </div>
+            </Box>
+          </Box>
 
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Data Protection
-            </h2>
+            </Box>
 
-            <p className="text-gray-600 leading-relaxed">
+            <Box component="p" className="text-gray-600 leading-relaxed">
               Reasonable measures are taken to protect your information
               against unauthorized access, misuse, or disclosure.
               However, no online transmission can be guaranteed
               completely secure.
-            </p>
-          </div>
+            </Box>
+          </Box>
 
           {/* SECTION */}
-          <div>
-            <h2 className="text-2xl font-accent text-primaryColor mb-4">
+          <Box>
+            <Box component="h2" className="text-2xl font-accent text-primaryColor mb-4">
               Contact
-            </h2>
+            </Box>
 
-            <p className="text-gray-600 leading-relaxed">
+            <Box component="p" className="text-gray-600 leading-relaxed">
               For any questions regarding this Privacy Policy,
               please contact:
-            </p>
+            </Box>
 
-            <div className="mt-4 text-gray-600 space-y-1">
-              <p>Makeup by Shreya</p>
-              <p>Email: makeupbyshreyasingh@gmail.com</p>
-              <p>Phone: +91 7247874192</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+            <Box className="mt-4 text-gray-600 space-y-1">
+              <Box component="p">Makeup by Shreya</Box>
+              <Box component="p">Email: makeupbyshreyasingh@gmail.com</Box>
+              <Box component="p">Phone: +91 7247874192</Box>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
   );
 };
 

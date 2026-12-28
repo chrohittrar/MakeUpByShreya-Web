@@ -1,11 +1,12 @@
+import Box from "@mui/material/Box";
 import "./loader.css";
 
 const Loader = ({ exiting = false }: { exiting?: boolean }) => (
-  <div className={`site-loader${exiting ? " is-exiting" : ""}`} role="status" aria-label="Loading Makeup by Shreya">
+  <Box className={`site-loader${exiting ? " is-exiting" : ""}`} role="status" aria-label="Loading Makeup by Shreya">
     <span className="site-loader-mark" aria-hidden="true">
       <span>m</span><span>b</span><span>s</span>
     </span>
-  </div>
+  </Box>
 );
 
 export default Loader;

@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { Link } from "react-router-dom";
 
 import { fallbackOnImageError, siteImageAlt, useSiteImages } from "../utils/use-site-images";
@@ -29,14 +30,14 @@ const showcaseImages = [
 const Showcase = () => {
   const images = useSiteImages();
   return (
-    <section
+    <Box component="section"
       id="showcase"
       className="home-section overflow-hidden bg-gradient-to-b from-white to-[#FBF6F2]"
     >
-      <div>
+      <Box>
 
         {/* HEADING */}
-        <div className="text-center px-5 md:px-8 mb-8 md:mb-10">
+        <Box className="text-center px-5 md:px-8 mb-8 md:mb-10">
           <p className="text-[11px] tracking-[0.35em] uppercase text-[#5D5D5D]/50 mb-4">
             A SNEAK PEEK
           </p>
@@ -44,10 +45,10 @@ const Showcase = () => {
           <h2 className="text-4xl sm:text-5xl md:text-7xl font-accent text-primaryColor tracking-tighter">
             SIGNATURE LOOKS
           </h2>
-        </div>
+        </Box>
 
         {/* RESPONSIVE HORIZONTAL GALLERY */}
-        <div
+        <Box
           className="
             flex
             overflow-x-auto
@@ -56,7 +57,7 @@ const Showcase = () => {
           "
         >
           {showcaseImages.map((item, index) => (
-            <div
+            <Box
               key={index}
               className="
                 group
@@ -93,7 +94,7 @@ const Showcase = () => {
               />
 
               {/* CINEMATIC OVERLAY */}
-              <div
+              <Box
                 className="
                   absolute inset-0
                   bg-gradient-to-t
@@ -104,13 +105,13 @@ const Showcase = () => {
               />
 
               {/* CONTENT */}
-              <div className="absolute bottom-0 left-0 right-0 p-5 md:p-7 text-white">
+              <Box className="absolute bottom-0 left-0 right-0 p-5 md:p-7 text-white">
                 <p className="text-[10px] md:text-[11px] tracking-[0.3em] uppercase text-white/70 mb-2">
                   {item.category}
                 </p>
 
-              </div>
-            </div>
+              </Box>
+            </Box>
           ))}
           <Link
             to="/portfolio"
@@ -119,10 +120,10 @@ const Showcase = () => {
             <img src={images["showcase-1"]} onError={(event) => fallbackOnImageError(event, "showcase-1")} alt="" loading="lazy" />
             <span>Explore more</span>
           </Link>
-        </div>
+        </Box>
 
-      </div>
-    </section>
+      </Box>
+    </Box>
   );
 };
 

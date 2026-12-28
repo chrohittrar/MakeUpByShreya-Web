@@ -1,5 +1,5 @@
+import Box from "@mui/material/Box";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 const faqs = [
   {
@@ -31,10 +31,9 @@ const faqs = [
 
 const FAQ = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const navigate = useNavigate();
 
   return (
-    <section
+    <Box component="section"
       id="faq"
       className="
         home-section relative
@@ -43,7 +42,7 @@ const FAQ = () => {
       "
     >
       {/* SOFT BACKGROUND GLOW */}
-      <div
+      <Box
         className="
           absolute
           top-20 left-1/2
@@ -59,9 +58,9 @@ const FAQ = () => {
         "
       />
 
-      <div className="relative max-w-5xl mx-auto px-6">
+      <Box className="relative max-w-5xl mx-auto px-6">
         {/* HEADING */}
-        <div className="text-center mb-8 md:mb-10">
+        <Box className="text-center mb-8 md:mb-10">
           <p className="text-[11px] tracking-[0.35em] uppercase text-gray-400 mb-4">
             NEED HELP?
           </p>
@@ -82,15 +81,15 @@ uppercase
           >
             Frequently Asked
           </h2>
-        </div>
+        </Box>
 
         {/* FAQ ITEMS */}
-        <div className="faq-items grid gap-3 md:grid-cols-2 md:items-start">
+        <Box className="faq-items grid gap-3 md:grid-cols-2 md:items-start">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
 
             return (
-              <div
+              <Box
                 key={index}
                 className="
                   group
@@ -127,7 +126,7 @@ uppercase
                   "
                 >
                   {/* LEFT */}
-                  <div className="flex items-start gap-5">
+                  <Box className="flex items-start gap-5">
                     {/* NUMBER */}
                     <span
                       className="
@@ -161,10 +160,10 @@ uppercase
                     >
                       {faq.question}
                     </span>
-                  </div>
+                  </Box>
 
                   {/* ICON */}
-                  <div
+                  <Box
                     className={`
                       relative
 
@@ -184,11 +183,11 @@ uppercase
                     `}
                   >
                     <span className="text-xl leading-none">+</span>
-                  </div>
+                  </Box>
                 </button>
 
                 {/* ANSWER */}
-                <div
+                <Box
                   className={`
                     grid transition-all duration-500 ease-in-out
                     ${
@@ -198,8 +197,8 @@ uppercase
                     }
                   `}
                 >
-                  <div className="overflow-hidden">
-                    <div className="px-5 md:px-6 pb-5">
+                  <Box className="overflow-hidden">
+                    <Box className="px-5 md:px-6 pb-5">
                       <p
                         className="
                           text-gray-600
@@ -211,61 +210,15 @@ uppercase
                       >
                         {faq.answer}
                       </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                    </Box>
+                  </Box>
+                </Box>
+              </Box>
             );
           })}
-        </div>
-
-        {/* CTA */}
-        <div className="text-center mt-8">
-          <p className="text-gray-500 mb-3">Still have questions?</p>
-
-          <button
-            className="
-              group
-
-              inline-flex items-center gap-3
-
-              px-8 py-4
-
-              bg-primaryColor
-              text-white
-
-              transition-all duration-500
-
-              hover:-translate-y-1
-              hover:shadow-[0_15px_35px_rgba(115,74,113,0.25)]
-            "
-            onClick={() => navigate("/contact")}
-          >
-            Contact Me
-            <svg
-              className="
-                w-4 h-4
-
-                transition-transform duration-300
-
-                group-hover:translate-x-1
-                group-hover:-translate-y-1
-              "
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M7 17L17 7M7 7h10v10"
-              />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
+        </Box>
+      </Box>
+    </Box>
   );
 };
 

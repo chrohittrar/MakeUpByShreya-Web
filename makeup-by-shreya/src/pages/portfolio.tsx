@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
@@ -98,27 +99,27 @@ const Portfolio = () => {
   });
 
   return (
-    <section id="portfolio" className="portfolio-page">
-      <div className="portfolio-shell">
-        <header className="portfolio-intro">
-          <div>
-            <p className="portfolio-eyebrow">A collection of moments</p>
-            <h1>Beauty, <em>your way.</em></h1>
-          </div>
-          <div className="portfolio-intro-copy">
-            {/* <p>From wedding day glow to celebrations along the way, explore looks created to feel unmistakably you.</p> */}
+    <Box component="section" id="portfolio" className="portfolio-page">
+      <Box className="portfolio-shell">
+        <Box component="header" className="portfolio-intro">
+          <Box>
+            <Box component="p" className="portfolio-eyebrow">A collection of moments</Box>
+            <Box component="h1">Beauty, <em>your way.</em></Box>
+          </Box>
+          <Box className="portfolio-intro-copy">
+            {/* <Box component="p">From wedding day glow to celebrations along the way, explore looks created to feel unmistakably you.</Box> */}
             <a href="https://www.instagram.com/artistryby__shreya" target="_blank" rel="noopener noreferrer">
               More on Instagram
             </a>
-          </div>
-        </header>
+          </Box>
+        </Box>
 
-        <div className="portfolio-toolbar">
-          <div className="portfolio-toolbar-heading">
-            <p className="portfolio-eyebrow">The portfolio</p>
-            {photoStatus === "ready" && <span>{filteredItems.length} {filteredItems.length === 1 ? "look" : "looks"}</span>}
-          </div>
-          <div className="portfolio-filters" aria-label="Filter portfolio by category">
+        <Box className="portfolio-toolbar">
+          <Box className="portfolio-toolbar-heading">
+            <Box component="p" className="portfolio-eyebrow">The portfolio</Box>
+            {photoStatus === "ready" && <Box component="span">{filteredItems.length} {filteredItems.length === 1 ? "look" : "looks"}</Box>}
+          </Box>
+          <Box className="portfolio-filters" aria-label="Filter portfolio by category">
             {categories.map((category) => (
               <button
                 key={category}
@@ -130,18 +131,18 @@ const Portfolio = () => {
                 {category}
               </button>
             ))}
-          </div>
-        </div>
+          </Box>
+        </Box>
 
-        {photoStatus === "loading" && <p className="portfolio-status" role="status">Loading the latest looks…</p>}
-        {photoStatus === "error" && <p className="portfolio-status" role="status">Looks could not be loaded. Please try again later.</p>}
-        {photoStatus === "ready" && filteredItems.length === 0 && <p className="portfolio-status" role="status">There are no looks in this category yet.</p>}
-        <div className="portfolio-gallery">
+        {photoStatus === "loading" && <Box component="p" className="portfolio-status" role="status">Loading the latest looks…</Box>}
+        {photoStatus === "error" && <Box component="p" className="portfolio-status" role="status">Looks could not be loaded. Please try again later.</Box>}
+        {photoStatus === "ready" && filteredItems.length === 0 && <Box component="p" className="portfolio-status" role="status">There are no looks in this category yet.</Box>}
+        <Box className="portfolio-gallery">
           {filteredItems.map((item, index) => {
             const label = item.category === "Other" ? "Makeup" : item.category;
             return (
-              <article className="portfolio-card" key={item.image}>
-                <div className="portfolio-card-image">
+              <Box component="article" className="portfolio-card" key={item.image}>
+                <Box className="portfolio-card-image">
                   <button
                     className="portfolio-open-look"
                     type="button"
@@ -154,44 +155,44 @@ const Portfolio = () => {
                   >
                     <img src={item.image} alt={`${label} look ${index + 1}`} loading="lazy" />
                   </button>
-                </div>
-                <div className="portfolio-card-caption">
-                  <span>{label}</span>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                </div>
-              </article>
+                </Box>
+                <Box className="portfolio-card-caption">
+                  <Box component="span">{label}</Box>
+                  <Box component="span">{String(index + 1).padStart(2, "0")}</Box>
+                </Box>
+              </Box>
             );
           })}
-        </div>
+        </Box>
 
-        <div className="portfolio-endnote">
-          <p className="portfolio-eyebrow">Your look, your story</p>
-          <h2>Let’s create something beautiful.</h2>
+        <Box className="portfolio-endnote">
+          <Box component="p" className="portfolio-eyebrow">Your look, your story</Box>
+          <Box component="h2">Let’s create something beautiful.</Box>
           <a href="/book-appointment">Enquire about your look</a>
-        </div>
-      </div>
+        </Box>
+      </Box>
       {selectedLook && createPortal(
-        <div className="portfolio-lightbox" role="dialog" aria-modal="true" aria-label={selectedLook.label}>
-          <div className="portfolio-lightbox-controls">
+        <Box className="portfolio-lightbox" role="dialog" aria-modal="true" aria-label={selectedLook.label}>
+          <Box className="portfolio-lightbox-controls">
             <button ref={closeButtonRef} type="button" aria-label="Close image" onClick={() => setSelectedLook(null)}><X size={22} /></button>
             <button type="button" aria-label={zoomed ? "Zoom out" : "Zoom in"} aria-pressed={zoomed} onClick={() => setZoomed((value) => !value)}>
               {zoomed ? <ZoomOut size={22} /> : <ZoomIn size={22} />}
             </button>
-          </div>
-          <div className={`portfolio-lightbox-image${zoomed ? " is-zoomed" : ""}`} onClick={(event) => {
+          </Box>
+          <Box className={`portfolio-lightbox-image${zoomed ? " is-zoomed" : ""}`} onClick={(event) => {
             if (event.target === event.currentTarget) setSelectedLook(null);
           }}>
             <img src={selectedLook.image} alt={selectedLook.label} />
-          </div>
-          <div className="portfolio-lightbox-navigation">
+          </Box>
+          <Box className="portfolio-lightbox-navigation">
             <button type="button" aria-label="Previous look" disabled={selectedIndex <= 0} onClick={() => showLook(selectedIndex - 1)}><ChevronLeft size={22} /></button>
-            <span>{selectedIndex + 1} / {filteredItems.length}</span>
+            <Box component="span">{selectedIndex + 1} / {filteredItems.length}</Box>
             <button type="button" aria-label="Next look" disabled={selectedIndex >= filteredItems.length - 1} onClick={() => showLook(selectedIndex + 1)}><ChevronRight size={22} /></button>
-          </div>
-        </div>,
+          </Box>
+        </Box>,
         document.body,
       )}
-    </section>
+    </Box>
   );
 };
 

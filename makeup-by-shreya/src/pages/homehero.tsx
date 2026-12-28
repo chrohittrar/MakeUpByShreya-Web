@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { ArrowDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { fallbackOnImageError, siteImageAlt, useSiteImages } from "../utils/use-site-images";
@@ -6,7 +7,7 @@ const HomeHero = () => {
   const navigate = useNavigate();
   const images = useSiteImages();
   return (
-    <section id="home" className="editorial-hero">
+    <Box component="section" id="home" className="editorial-hero">
       <img
         src={images["home-hero"]}
         onError={(event) => fallbackOnImageError(event, "home-hero")}
@@ -14,8 +15,8 @@ const HomeHero = () => {
         fetchPriority="high"
         className="editorial-hero-image"
       />
-      <div className="editorial-hero-shade" />
-      <div className="editorial-hero-content">
+      <Box className="editorial-hero-shade" />
+      <Box className="editorial-hero-content">
         <p className="eyebrow light">
           Makeup artist · New Delhi
         </p>
@@ -23,7 +24,7 @@ const HomeHero = () => {
           <span>Beauty,</span>
           <em>considered.</em>
         </h1>
-        <div className="editorial-hero-actions">
+        <Box className="editorial-hero-actions">
           {/* <button
             onClick={() => navigate("/book-appointment")}
             className="button-light"
@@ -36,13 +37,13 @@ const HomeHero = () => {
           >
             View the work
           </button>
-        </div>
-      </div>
-      <div className="editorial-hero-index" aria-hidden="true">
+        </Box>
+      </Box>
+      <Box className="editorial-hero-index" aria-hidden="true">
         <span>01</span>
         <i />
         <span>04</span>
-      </div>
+      </Box>
       <a
         href="#showcase"
         className="editorial-scroll"
@@ -50,7 +51,7 @@ const HomeHero = () => {
       >
         Explore <ArrowDown size={15} />
       </a>
-    </section>
+    </Box>
   );
 };
 

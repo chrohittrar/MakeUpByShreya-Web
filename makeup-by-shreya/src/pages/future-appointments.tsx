@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, CalendarDays, CalendarPlus, Clock3, MapPin, Pencil, Plus, Trash2, X } from "lucide-react";
@@ -237,60 +238,60 @@ const FutureAppointments = () => {
   const upcoming = sorted.filter((item) => new Date(item.ends_at).getTime() >= Date.now());
   const past = sorted.filter((item) => new Date(item.ends_at).getTime() < Date.now()).reverse();
   const renderItems = (items: Appointment[]) => items.map((item) => (
-    <article className="future-card" key={item.id}>
-      <div className="future-card-date"><CalendarDays size={16} /><span>{displayDate(item.starts_at)}</span></div>
+    <Box component="article" className="future-card" key={item.id}>
+      <Box className="future-card-date"><CalendarDays size={16} /><span>{displayDate(item.starts_at)}</span></Box>
       <h3>{item.title}</h3>
       <p><Clock3 size={15} /> {displayTime(item.starts_at)} – {displayTime(item.ends_at)}{new Date(item.starts_at).toDateString() !== new Date(item.ends_at).toDateString() ? `, ${displayDate(item.ends_at)}` : ""}</p>
       {item.location && <p><MapPin size={15} /> {item.location}</p>}
       {item.notes && <p className="future-card-notes">{item.notes}</p>}
-      <div className="future-card-actions">
+      <Box className="future-card-actions">
         <button type="button" onClick={() => runShortcut(item)}><CalendarPlus size={15} /> Open Shortcut</button>
         <button type="button" onClick={() => downloadCalendar(item)}>Download event</button>
         <button type="button" onClick={() => edit(item)} disabled={busy}><Pencil size={15} /> Edit</button>
         <button type="button" onClick={() => remove(item)} disabled={busy}><Trash2 size={15} /> Delete</button>
-      </div>
-    </article>
+      </Box>
+    </Box>
   ));
 
   return (
-    <div className="future-page">
-      <header className="future-toolbar">
+    <Box className="future-page">
+      <Box component="header" className="future-toolbar">
         <Link to="/admin-services"><ArrowLeft size={16} /> Back to tools</Link>
         <span>Personal workspace</span><AccountControl disabled={busy} onPendingChange={setBusy} />
-      </header>
-      <div className="future-wrap">
-        <div className="future-intro"><p className="future-eyebrow">Your appointment diary</p><h1>Everything in its <em>place.</em></h1><p>Keep your upcoming appointments together and add them to your iPhone Calendar.</p></div>
+      </Box>
+      <Box className="future-wrap">
+        <Box className="future-intro"><p className="future-eyebrow">Your appointment diary</p><h1>Everything in its <em>place.</em></h1><p>Keep your upcoming appointments together and add them to your iPhone Calendar.</p></Box>
             {error && <p className="future-message future-error" role="alert">{error}</p>}
             {notice && <p className="future-message future-success" role="status">{notice}</p>}
             {!isSupabaseConfigured ? (
-              <div className="future-storage-note"><strong>Setup required.</strong> Add the Supabase project URL and publishable key to the app configuration, then configure the database and owner account before signing in.</div>
+              <Box className="future-storage-note"><strong>Setup required.</strong> Add the Supabase project URL and publishable key to the app configuration, then configure the database and owner account before signing in.</Box>
             ) : !authReady ? (
-              <div className="future-storage-note" role="status">Checking your account…</div>
+              <Box className="future-storage-note" role="status">Checking your account…</Box>
             ) : !userId ? (
-              <section className="future-panel future-form future-auth" aria-label="Sign in">
-                <div className="future-section-head"><div><p className="future-eyebrow">Private diary</p><h2>Sign in</h2></div></div>
+              <Box component="section" className="future-panel future-form future-auth" aria-label="Sign in">
+                <Box className="future-section-head"><Box><p className="future-eyebrow">Private diary</p><h2>Sign in</h2></Box></Box>
                 <p>Use the owner account to access your appointments.</p>
                 <form onSubmit={signIn}>
                   <label>Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="username" required /></label>
                   <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required /></label>
                   <button className="future-primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
                 </form>
-              </section>
+              </Box>
             ) : <>
-            <div className="future-storage-note">Appointments are saved to your account and available on your other signed-in devices. Your iPhone Calendar events remain separate.</div>
+            <Box className="future-storage-note">Appointments are saved to your account and available on your other signed-in devices. Your iPhone Calendar events remain separate.</Box>
             {localError && <p className="future-message future-error" role="alert">Browser appointments could not be read: {localError}</p>}
-            {localCount > 0 && <div className="future-storage-note future-import"><p>This browser has {localCount} previously saved {localCount === 1 ? "appointment" : "appointments"}. You can copy them to your account. The originals remain accessible in this browser, and importing again restores any that you deleted from your account.</p><button type="button" onClick={importLocal} disabled={busy || loading}>Import browser appointments</button></div>}
-            <div className="future-layout">
-              <section className="future-panel future-form" id="appointment-form">
-                <div className="future-section-head"><div><p className="future-eyebrow">{editingId ? "Make a change" : "A new date"}</p><h2>{editingId ? "Edit appointment" : "Add an appointment"}</h2></div>{editingId && <button className="future-cancel" type="button" onClick={() => { setEditingId(null); setForm(emptyForm); }}><X size={15} /> Cancel</button>}</div>
+            {localCount > 0 && <Box className="future-storage-note future-import"><p>This browser has {localCount} previously saved {localCount === 1 ? "appointment" : "appointments"}. You can copy them to your account. The originals remain accessible in this browser, and importing again restores any that you deleted from your account.</p><button type="button" onClick={importLocal} disabled={busy || loading}>Import browser appointments</button></Box>}
+            <Box className="future-layout">
+              <Box component="section" className="future-panel future-form" id="appointment-form">
+                <Box className="future-section-head"><Box><p className="future-eyebrow">{editingId ? "Make a change" : "A new date"}</p><h2>{editingId ? "Edit appointment" : "Add an appointment"}</h2></Box>{editingId && <button className="future-cancel" type="button" onClick={() => { setEditingId(null); setForm(emptyForm); }}><X size={15} /> Cancel</button>}</Box>
                 <form onSubmit={save}>
                   <label>Title<input value={form.title} maxLength={200} onChange={(event) => setForm({ ...form, title: event.target.value })} placeholder="e.g. Bridal makeup for Ananya" required /></label>
                   <label>Booking date and time<input type="datetime-local" value={form.starts_at} onChange={(event) => setForm({ ...form, starts_at: event.target.value })} required /></label>
                   <button className="future-primary" disabled={busy || loading || loadFailed}><Plus size={16} /> {busy ? "Saving…" : editingId ? "Save changes" : "Save appointment"}</button>
                 </form>
-              </section>
-              <section className="future-list" aria-label="Saved appointments"><div className="future-section-head"><div><p className="future-eyebrow">The diary</p><h2>Upcoming appointments</h2></div><span>{upcoming.length} {upcoming.length === 1 ? "date" : "dates"}</span></div>
-                <div className="future-calendar-note"><CalendarPlus size={19} /><p>Saving opens your iPhone Shortcut, which adds a one-hour event with an alert one day before. Check Calendar after running it. Each run creates a separate event; editing or deleting here does not change existing Calendar events.</p></div>
+              </Box>
+              <Box component="section" className="future-list" aria-label="Saved appointments"><Box className="future-section-head"><Box><p className="future-eyebrow">The diary</p><h2>Upcoming appointments</h2></Box><span>{upcoming.length} {upcoming.length === 1 ? "date" : "dates"}</span></Box>
+                <Box className="future-calendar-note"><CalendarPlus size={19} /><p>Saving opens your iPhone Shortcut, which adds a one-hour event with an alert one day before. Check Calendar after running it. Each run creates a separate event; editing or deleting here does not change existing Calendar events.</p></Box>
                 <details className="future-shortcut-setup">
                   <summary>One-time iPhone Shortcut setup</summary>
                   <ol>
@@ -302,13 +303,13 @@ const FutureAppointments = () => {
                   </ol>
                   <p>The Shortcut is needed once on each iPhone. The website cannot tell whether the event was added. Use “Download event” below if you prefer a Calendar file.</p>
                 </details>
-                {loading ? <div className="future-empty"><p>Loading appointments…</p></div> : loadFailed ? <div className="future-empty"><p>Appointments could not be loaded.</p><button className="future-retry" type="button" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>Try again</button></div> : upcoming.length ? renderItems(upcoming) : <div className="future-empty"><CalendarDays size={25} /><h3>Your diary is ready</h3><p>Saved upcoming appointments will appear here.</p></div>}
-                {past.length > 0 && <div className="future-past"><p className="future-eyebrow">Previously</p><h2>Past appointments</h2>{renderItems(past)}</div>}
-              </section>
-            </div>
+                {loading ? <Box className="future-empty"><p>Loading appointments…</p></Box> : loadFailed ? <Box className="future-empty"><p>Appointments could not be loaded.</p><button className="future-retry" type="button" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>Try again</button></Box> : upcoming.length ? renderItems(upcoming) : <Box className="future-empty"><CalendarDays size={25} /><h3>Your diary is ready</h3><p>Saved upcoming appointments will appear here.</p></Box>}
+                {past.length > 0 && <Box className="future-past"><p className="future-eyebrow">Previously</p><h2>Past appointments</h2>{renderItems(past)}</Box>}
+              </Box>
+            </Box>
             </>}
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 };
 
